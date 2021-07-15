@@ -46,7 +46,10 @@ add_subdirectory(rn)
 # # SO2 tests
 add_subdirectory(so2)
 
-# # SO3 tests
+# RxSO2 tests
+add_subdirectory(rxso2)
+
+# SO3 tests
 add_subdirectory(so3)
 
 # RxSO3 tests

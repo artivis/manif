@@ -3,6 +3,7 @@
 void wrap_Rn(pybind11::module &m);
 
 void wrap_SO2(pybind11::module &m);
+void wrap_RxSO2(pybind11::module &m);
 void wrap_SO3(pybind11::module &m);
 void wrap_RxSO3(pybind11::module &m);
 
@@ -20,6 +21,7 @@ PYBIND11_MODULE(_bindings, m) {
   wrap_Rn(m);
 
   wrap_SO2(m);
+  wrap_RxSO2(m);
   wrap_SO3(m);
   wrap_RxSO3(m);
 

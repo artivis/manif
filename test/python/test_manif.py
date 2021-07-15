@@ -10,6 +10,7 @@ from manifpy import (
     R7,
     R8,
     R9,
+    RxSO2,
     RxSO3,
     SE2,
     SE3,
@@ -25,6 +26,7 @@ from manifpy import (
     R7Tangent,
     R8Tangent,
     R9Tangent,
+    RxSO2Tangent,
     RxSO3Tangent,
     SE2Tangent,
     SE3Tangent,
@@ -54,6 +56,7 @@ from manifpy import (
      (SO2, SO2Tangent),
      (SO3, SO3Tangent),
      (SGal3, SGal3Tangent),
+     (RxSO2, RxSO2Tangent),
      (RxSO3, RxSO3Tangent),
     ]
 )

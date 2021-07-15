@@ -12,6 +12,7 @@ endfunction()
 
 manif_add_pytest(test_manif)
 manif_add_pytest(test_so2)
+manif_add_pytest(test_rxso2)
 manif_add_pytest(test_se2)
 manif_add_pytest(test_so3)
 manif_add_pytest(test_rxso3)
