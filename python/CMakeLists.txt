@@ -2,6 +2,7 @@ pybind11_add_module(manifpy MODULE
   bindings_rn.cpp
   bindings_so2.cpp
   bindings_so3.cpp
+  bindings_rxso3.cpp
   bindings_se2.cpp
   bindings_se3.cpp
   bindings_se_2_3.cpp
