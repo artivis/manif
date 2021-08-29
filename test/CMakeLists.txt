@@ -61,7 +61,10 @@ add_subdirectory(se2)
 # # SE3 tests
 add_subdirectory(se3)
 
-# # SE_2_3 tests
+# Sim2 tests
+add_subdirectory(sim2)
+
+# SE_2_3 tests
 add_subdirectory(se_2_3)
 
 # # SGal3 tests

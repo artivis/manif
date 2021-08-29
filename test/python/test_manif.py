@@ -17,6 +17,7 @@ from manifpy import (
     SE_2_3,
     SO2,
     SO3,
+    Sim2,
     R1Tangent,
     R2Tangent,
     R3Tangent,
@@ -35,6 +36,7 @@ from manifpy import (
     SGal3Tangent,
     SO2Tangent,
     SO3Tangent,
+    Sim2Tangent,
 )
 
 
@@ -58,6 +60,7 @@ from manifpy import (
      (SGal3, SGal3Tangent),
      (RxSO2, RxSO2Tangent),
      (RxSO3, RxSO3Tangent),
+     (Sim2, Sim2Tangent),
     ]
 )
 class TestCommon:
