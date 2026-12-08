@@ -69,7 +69,7 @@ a lecture given at [IRI-UPC][IRI-UPC].
 ## Quick Start
 
 Get quickly started with **manif** following our 'quick start' guides for both
-[C++](docs/pages/cpp/Quick-start.md) and [Python](docs/pages/python/Quick-start.md).
+[C++](https://github.com/artivis/manif/blob/master/docs/pages/cpp/Quick-start.md) and [Python](https://github.com/artivis/manif/blob/master/docs/pages/python/Quick-start.md).
 
 ## Features
 
@@ -215,26 +215,26 @@ The documentation is available online at the accompanying [website][manif-doc].
 Both the [C++][manif-doc-cpp] and the [Python][manif-doc-python] APIs are documented.
 
 Do you want to build it locally?
-Find out how on the [dedicated page](docs/pages/documentation.md).
+Find out how on the [dedicated page](https://github.com/artivis/manif/blob/master/docs/pages/documentation.md).
 
 Note: throughout the code documentation we refer to 'the paper' which you can
-find on [the dedicated page](docs/pages/publication.md).
+find on [the dedicated page](https://github.com/artivis/manif/blob/master/docs/pages/publication.md).
 
 ## Tutorials and application demos
 
 We provide some self-contained and self-explained
-[C++ examples](docs/pages/cpp/Quick-start.md#tutorials-and-application-demos) to help you get started.
+[C++ examples](https://github.com/artivis/manif/blob/master/docs/pages/cpp/Quick-start.md#tutorials-and-application-demos) to help you get started.
 
 You prefer Python? The same examples are also
-[available in Python](docs/pages/python/Quick-start.md#tutorials-and-application-demos).
+[available in Python](https://github.com/artivis/manif/blob/master/docs/pages/python/Quick-start.md#tutorials-and-application-demos).
 
 ## Publications
 
-Check out our related [publications](docs/pages/publication.md) and how to cite them.
+Check out our related [publications](https://github.com/artivis/manif/blob/master/docs/pages/publication.md) and how to cite them.
 
 ## They use manif
 
-Find out [who's already using manif](docs/pages/projects.md).
+Find out [who's already using manif](https://github.com/artivis/manif/blob/master/docs/pages/projects.md).
 
 ## Contributing
 
