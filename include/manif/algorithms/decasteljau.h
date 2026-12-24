@@ -35,14 +35,17 @@ decasteljau(const std::vector<LieGroup>& trajectory,
 {
   MANIF_CHECK(trajectory.size() > 2,
     "Input trajectory must have more than two points!");
+  MANIF_CHECK(degree > 1,
+    "Degree must be greater than one!");
   MANIF_CHECK(degree <= trajectory.size(),
     "Degree must be less or equal to the number of input points!");
   MANIF_CHECK(k_interp > 0,
     "k_interp must be greater than zero!");
 
-  // Number of connected, non-overlapping segments
+  // Number of connected, non-overlapping segments,
+  // consecutive segments share one point
   const unsigned int n_segments = static_cast<unsigned int>(
-      std::floor(double(trajectory.size()-degree)/double((degree-1)+1))
+      (trajectory.size()-1)/(degree-1)
   );
 
   std::vector<std::vector<const LieGroup*>> segments_control_points;
