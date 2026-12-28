@@ -118,15 +118,15 @@ It impacts the form of all Jacobian matrices and covariances matrices that will 
 
 As a reference, this is the way tangent spaces are defined in **manif**
 
-| group | dimension | group elements | tangent elements (in order) | 
-| ---- | ---- | ---- | ---- | 
-| Rn | n | $\bf p$ | $\bf p$ | 
-| SO(2) | 1 | $\bf R$ | $\theta$ | 
-| SO(3) | 3 | $\bf R$ | $\boldsymbol\theta$ | 
-| SE(2) | 3 | $\bf p$, $\bf R$ | $\boldsymbol\rho$, $\theta$ | 
-| SE(3) | 6 | $\bf p$, $\bf R$ | $\boldsymbol\rho$, $\boldsymbol\theta$ | 
-| SE_2(3) | 9 | $\bf p$, $\bf R$, $\bf v$ | $\boldsymbol\rho$, $\boldsymbol\theta$, $\boldsymbol\nu$ | $
-| SGal(3) | 10 | $\bf p$, $\bf R$, $\bf v$, $t$ | $\boldsymbol\rho$, $\boldsymbol\nu$, $\boldsymbol\theta$, $s$ | 
+| group | dimension | group elements | tangent elements (in order) |
+| ---- | ---- | ---- | ---- |
+| Rn | n | $\bf p$ | $\bf p$ |
+| SO(2) | 1 | $\bf R$ | $\theta$ |
+| SO(3) | 3 | $\bf R$ | $\boldsymbol\theta$ |
+| SE(2) | 3 | $\bf p$, $\bf R$ | $\boldsymbol\rho$, $\theta$ |
+| SE(3) | 6 | $\bf p$, $\bf R$ | $\boldsymbol\rho$, $\boldsymbol\theta$ |
+| SE_2(3) | 9 | $\bf p$, $\bf R$, $\bf v$ | $\boldsymbol\rho$, $\boldsymbol\theta$, $\boldsymbol\nu$ |
+| SGal(3) | 10 | $\bf p$, $\bf R$, $\bf v$, $t$ | $\boldsymbol\rho$, $\boldsymbol\nu$, $\boldsymbol\theta$, $s$ |
 
 NOTE: the unfortunate order mismatch between the tangent elements in SE_2(3) and SGal(3).
 
