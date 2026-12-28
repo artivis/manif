@@ -171,12 +171,6 @@ public:
   void quat(const Eigen::MatrixBase<_EigenDerived>& quaternion);
 
   /**
-   * @brief Set the rotational as a so3 object.
-   * @param so3 a manif::SO3 object
-   */
-  // void quat(const SO3<Scalar>& so3);
-
-  /**
    * @brief Set the translation of the Sim3 object
    * @param translation, 3d-vector representing the translation
    */
@@ -239,12 +233,6 @@ void Sim3Base<_Derived>::quat(const Eigen::MatrixBase<_EigenDerived>& quaternion
   coeffs().template segment<4>(3) = quaternion;
 }
 
-// template <typename _Derived>
-// void Sim3Base<_Derived>::quat(const SO3<Scalar>& so3)
-// {
-//   quat(so3.coeffs());
-// }
-
 template <typename _Derived>
 void Sim3Base<_Derived>::translation(const Translation& translation) {
   coeffs().template head<3>() = translation;
@@ -282,11 +270,6 @@ Sim3Base<_Derived>::log(OptJacobianRef J_t_m) const {
     Tangent::computeW(RxSO3tan.ang(), RxSO3tan.s()).inverse()*translation(),
     RxSO3tan.coeffs()
   ).finished());
-
-  // Tangent tan(
-  //   Tangent::computeW(RxSO3tan.ang(), RxSO3tan.s()).inverse()*translation(),
-  //   RxSO3tan
-  // );
 
   if (J_t_m) {
     *J_t_m = tan.rjacinv();
@@ -380,29 +363,6 @@ Sim3Base<_Derived>::adj() const {
   Adj(6, 6) = Scalar(1);
 
   return Adj;
-
-  /// this is
-  ///       Ad(g) = | sR sT.R -st |
-  ///               | 0   R    0  |
-  ///               | 0   0    1  |
-  ///
-  /// considering vee(log(g)) = (v;w;s)
-
-  // Jacobian Adj;
-  // Adj.template block<3,3>(3, 3) = rotation();
-
-  // Adj.template topLeftCorner<3, 3>() = scale() * Adj.template block<3,3>(3, 3);
-  // Adj.template block<3, 3>(0, 3).noalias() =
-  //   scale() * skew(translation()) * Adj.template block<3,3>(3, 3);
-  // Adj.template topRightCorner<3, 1>() = -scale() * translation();
-
-  // Adj.template bottomLeftCorner<4,3>().setZero();
-  // Adj.template block<3,1>(3, 6).setZero();
-
-  // Adj.template block<1,3>(6, 3).setZero();
-  // Adj(6, 6) = Scalar(1);
-
-  // return Adj;
 }
 
 // Sim3 specific function

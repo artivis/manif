@@ -199,9 +199,6 @@ RxSO3Base<_Derived>::log(OptJacobianRef J_t_m) const
 
   if (J_t_m) {
     J_t_m->setIdentity();
-    // J_t_m->template bottomRows<1>().template head<2>().setZero();
-    // J_t_m->template leftCols<1>().template head<2>().setZero();
-    // J_t_m->template bottomRightCorner<1,1>().setIdentity();
 
     return Tangent((
       typename Tangent::DataType() <<

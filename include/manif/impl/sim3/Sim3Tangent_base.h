@@ -141,16 +141,7 @@ public:
     const Eigen::Ref<const Eigen::Matrix<Scalar, 3, 1>>& phi,
     const Scalar sigma
   );
-  static void fillWinv(
-    Eigen::Ref<Eigen::Matrix<Scalar, 3, 3>> W,
-    const Eigen::Ref<const Eigen::Matrix<Scalar, 3, 1>>& phi,
-    const Scalar sigma
-  );
   static Eigen::Matrix<Scalar, 3, 3> computeW(
-    const Eigen::Ref<const Eigen::Matrix<Scalar, 3, 1>>& phi,
-    const Scalar sigma
-  );
-  static Eigen::Matrix<Scalar, 3, 3> computeWinv(
     const Eigen::Ref<const Eigen::Matrix<Scalar, 3, 1>>& phi,
     const Scalar sigma
   );
@@ -554,63 +545,6 @@ void Sim3TangentBase<_Derived>::fillW(
 }
 
 template <typename _Derived>
-void Sim3TangentBase<_Derived>::fillWinv(
-  Eigen::Ref<Eigen::Matrix<Scalar, 3, 3>> W,
-  const Eigen::Ref<const Eigen::Matrix<Scalar, 3, 1>>& phi,
-  const Scalar sigma
-) {
-  using Matrix3 = Eigen::Matrix<Scalar, 3, 3>;
-  // using SO3LieAlg = typename SO3Tangent<_Derived>::LieAlg;
-  using std::abs;
-  using std::cos;
-  using std::sin;
-  using std::exp;
-
-  assert_vector_dim(phi, 3);
-
-  const Matrix3 I = Matrix3::Identity();
-  const Scalar one(1);
-  const Scalar half(0.5);
-
-  const Scalar theta = phi.norm();
-
-  // const SO3LieAlg Phi = Eigen::Map<const SO3Tangent<Scalar>>(phi.data()).hat();
-  // const SO3LieAlg Phi2 = Phi * Phi;
-  const Matrix3 Phi = Eigen::Map<const SO3Tangent<Scalar>>(phi.data()).hat();
-  const Matrix3 Phi2 = Phi * Phi;
-  const Scalar scale = exp(sigma);
-
-  Scalar A, B, C;
-  if (abs(sigma) < Constants<Scalar>::eps) {
-    C = one;
-    if (abs(theta) < Constants<Scalar>::eps) {
-      A = half;
-      B = Scalar(1. / 6.);
-    } else {
-      const Scalar theta_sq = theta * theta;
-      A = (one - cos(theta)) / theta_sq;
-      B = (theta - sin(theta)) / (theta_sq * theta);
-    }
-  } else {
-    C = (scale - one) / sigma;
-    if (abs(theta) < Constants<Scalar>::eps) {
-      Scalar sigma_sq = sigma * sigma;
-      A = ((sigma - one) * scale + one) / sigma_sq;
-      B = (scale * half * sigma_sq + scale - one - sigma * scale) /
-          (sigma_sq * sigma);
-    } else {
-      Scalar theta_sq = theta * theta;
-      Scalar a = scale * sin(theta);
-      Scalar b = scale * cos(theta);
-      Scalar c = theta_sq + sigma * sigma;
-      A = (a * sigma + (one - b) * theta) / (theta * c);
-      B = (C - ((b - one) * sigma + a * theta) / (c)) * one / (theta_sq);
-    }
-  }
-  W = A * Phi + B * Phi2 + C * I;
-}
-
-template <typename _Derived>
 Eigen::Matrix<typename Sim3TangentBase<_Derived>::Scalar, 3, 3>
 Sim3TangentBase<_Derived>::computeW(
   const Eigen::Ref<const Eigen::Matrix<Scalar, 3, 1>>& phi,
@@ -618,16 +552,6 @@ Sim3TangentBase<_Derived>::computeW(
 ) {
   Eigen::Matrix<Scalar, 3, 3> W;
   fillW(W, phi, sigma);
-  return W;
-}
-
-template <typename _Derived>
-Eigen::Matrix<typename Sim3TangentBase<_Derived>::Scalar, 3, 3>
-Sim3TangentBase<_Derived>::computeWinv(
-  const Eigen::Ref<const Eigen::Matrix<Scalar, 3, 1>>& phi, const Scalar sigma
-) {
-  Eigen::Matrix<Scalar, 3, 3> W;
-  fillWinv(W, phi, sigma);
   return W;
 }
 
