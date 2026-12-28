@@ -247,6 +247,8 @@ if(ENABLE_CPPCHECK)
         --suppress=missingIncludeSystem
         --suppress=missingInclude
         --suppress=unmatchedSuppression:*
+        # Notice about cppcheck's own analysis depth, not a finding
+        --suppress=normalCheckLevelMaxBranches
         --suppress=syntaxError:*tangent_base.h:370
         --suppress=unknownMacro:*test/common_tester.h
         --suppress=unknownMacro:*test/ceres/ceres_test_utils.h
