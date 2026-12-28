@@ -214,26 +214,26 @@ The documentation is available online at the accompanying [website][manif-doc].
 Both the [C++][manif-doc-cpp] and the [Python][manif-doc-python] APIs are documented.
 
 Do you want to build it locally?
-Find out how on the [dedicated page](docs/pages/documentation.md).
+Find out how on the [dedicated documentation page](docs/howto/documentation.md).
 
 Note: throughout the code documentation we refer to 'the paper' which you can
-find on [the dedicated page](docs/pages/publication.md).
+find on [the dedicated page](docs/explanation/publication.md).
 
 ## Tutorials and application demos
 
 We provide some self-contained and self-explained
-[C++ examples](docs/pages/cpp/Quick-start.md#tutorials-and-application-demos) to help you get started.
+[C++ examples](docs/reference/examples-cpp.md) to help you get started.
 
 You prefer Python? The same examples are also
-[available in Python](docs/pages/python/Quick-start.md#tutorials-and-application-demos).
+[available in Python](docs/reference/examples-python.md).
 
 ## Publications
 
-Check out our related [publications](docs/pages/publication.md) and how to cite them.
+Check out our related [publications](docs/explanation/publication.md) and how to cite them.
 
 ## They use manif
 
-Find out [who's already using manif](docs/pages/projects.md).
+Find out [who's already using manif](docs/explanation/projects.md).
 
 ## Contributing
 
@@ -257,14 +257,12 @@ Want to contribute? Great! Check out our [contribution guidelines](CONTRIBUTING.
 [manif-repo]: https://github.com/artivis/manif.git
 [manif-issue]: https://github.com/artivis/manif/issues
 [manif-doc]: https://artivis.github.io/manif/
-[manif-doc-cpp]: https://artivis.github.io/manif/cpp/index.html
-[manif-doc-python]: https://artivis.github.io/manif/python/index.html
+[manif-doc-cpp]: https://artivis.github.io/manif/reference/api-cpp/
+[manif-doc-python]: https://artivis.github.io/manif/reference/api-python/
 [cheat_sheet]: paper/Lie_theory_cheat_sheet.pdf
 
 [badge-ci]: https://github.com/artivis/manif/workflows/build-and-test/badge.svg?branch=devel
 [badge-ci-img]: https://github.com/artivis/manif/workflows/build-and-test/badge.svg?branch=devel
-[badge-ci-win]: https://ci.appveyor.com/project/artivis/manif
-[badge-ci-win-img]: https://ci.appveyor.com/api/projects/status/l0q7b0shhonvejrd?svg=true
 [badge-doc-img]: https://codedocs.xyz/artivis/manif.svg
 [badge-cov]: https://codecov.io/gh/artivis/manif
 [badge-cov-img]: https://codecov.io/gh/artivis/manif/branch/devel/graph/badge.svg
