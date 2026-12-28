@@ -7,6 +7,10 @@ function(manif_add_gtest target)
   add_executable(${target} ${ARGN})
   target_link_libraries(${target} ${PROJECT_NAME} GTest::gtest)
 
+  # Fill uninitialized Eigen matrices with NaN so that
+  # reads of uninitialized coefficients make tests fail deterministically.
+  target_compile_definitions(${target} PRIVATE EIGEN_INITIALIZE_MATRICES_BY_NAN)
+
   if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
     # GCC is not strict enough by default, so enable most of the warnings.
     target_compile_options(${target} PRIVATE
