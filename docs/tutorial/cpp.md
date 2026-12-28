@@ -90,4 +90,4 @@ as well as the  [examples](../reference/examples-cpp.md) to find several self-co
 [eigen]: http://eigen.tuxfamily.org
 [crtp]: https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern
 [optional-repo]: https://github.com/TartanLlama/optional
-[ceres-jet]: http://ceres-solver.org/automatic_derivatives.html#dual-numbers-jets
+[ceres-jet]: https://ceres-solver.github.io/ceres-solver/automatic_derivatives.html#dual-numbers-jets

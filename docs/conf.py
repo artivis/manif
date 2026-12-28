@@ -206,8 +206,10 @@ linkcheck_ignore = [
     "http://localhost:8000",
     "https://github.com/canonical/ACME/*",
     # @todo(artivis) Update the Ceres doc to account for Ceres 2.2 changes
-    'http://ceres-solver.org/nnls_modeling.html#localparameterization',
+    'https://ceres-solver.github.io/ceres-solver/nnls_modeling.html#localparameterization',
     "https://scholar.google.com/*",
+    # Stack Overflow rejects automated requests with a 403
+    r"https://stackoverflow\.com/.*",
 ]
 
 
