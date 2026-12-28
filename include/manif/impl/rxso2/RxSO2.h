@@ -46,6 +46,9 @@ namespace manif {
 
 /**
  * @brief Represents an element of RxSO2.
+ * @note The data is stored as [qr,qi, s],
+ * where (qr,qi) is the unit complex number (cos(theta), sin(theta)) and
+ * s > 0 is the scale.
  */
 template <typename _Scalar>
 struct RxSO2 : RxSO2Base<RxSO2<_Scalar>>

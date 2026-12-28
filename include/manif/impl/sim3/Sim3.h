@@ -48,6 +48,9 @@ namespace manif {
 
 /**
  * @brief Represent an element of Sim3.
+ * @note The data is stored as [x,y,z, qx,qy,qz,qw, s],
+ * where (x,y,z) is the translation, q is a unit quaternion and
+ * s > 0 is the scale.
  */
 template <typename _Scalar>
 struct Sim3 : Sim3Base<Sim3<_Scalar>>

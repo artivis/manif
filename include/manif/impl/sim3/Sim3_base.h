@@ -148,7 +148,7 @@ public:
   Scalar z() const;
 
   /**
-   * @brief Get the z component of translational part.
+   * @brief Get the scale.
    */
   Scale scale() const;
 

@@ -47,6 +47,9 @@ namespace manif {
 
 /**
  * @brief Represent an element of Sim2.
+ * @note The data is stored as [x,y, qr,qi, s],
+ * where (x,y) is the translation, (qr,qi) is the unit complex number
+ * (cos(theta), sin(theta)) and s > 0 is the scale.
  */
 template <typename _Scalar>
 struct Sim2 : Sim2Base<Sim2<_Scalar>>

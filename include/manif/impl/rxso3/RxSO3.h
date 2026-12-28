@@ -46,6 +46,9 @@ namespace manif {
 
 /**
  * @brief Represents an element of RxSO3.
+ * @note The data is stored as [qx,qy,qz,qw, s],
+ * where q is a unit quaternion and
+ * s > 0 is the scale.
  */
 template <typename _Scalar>
 struct RxSO3 : RxSO3Base<RxSO3<_Scalar>>

@@ -38,6 +38,8 @@ namespace manif {
 
 /**
  * @brief Represents an element of tangent space of RxSO2.
+ * @note The tangent is tau = [theta, sigma],
+ * where theta is the angle and sigma = log(s) the logarithm of the scale.
  */
 template <typename _Scalar>
 struct RxSO2Tangent : RxSO2TangentBase<RxSO2Tangent<_Scalar>>

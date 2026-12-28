@@ -38,6 +38,8 @@ namespace manif {
 
 /**
  * @brief Represents an element of tangent space of Sim2.
+ * @note The tangent is tau = [rho, theta, sigma],
+ * where theta is the angle and sigma = log(s) the logarithm of the scale.
  */
 template <typename _Scalar>
 struct Sim2Tangent : Sim2TangentBase<Sim2Tangent<_Scalar>>

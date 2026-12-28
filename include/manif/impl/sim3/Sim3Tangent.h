@@ -38,6 +38,8 @@ namespace manif {
 
 /**
  * @brief Represents an element of tangent space of Sim3.
+ * @note The tangent is tau = [rho, theta, sigma],
+ * where theta is a rotation vector and sigma = log(s) the logarithm of the scale.
  */
 template <typename _Scalar>
 struct Sim3Tangent : Sim3TangentBase<Sim3Tangent<_Scalar>>
