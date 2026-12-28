@@ -67,6 +67,9 @@ add_subdirectory(sim2)
 # Sim3 tests
 add_subdirectory(sim3)
 
+# DHu tests
+add_subdirectory(dhu)
+
 # SE_2_3 tests
 add_subdirectory(se_2_3)
 

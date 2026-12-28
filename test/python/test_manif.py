@@ -1,6 +1,8 @@
 import numpy as np
 import pytest
 from manifpy import (
+    DHu,
+    DHuTangent,
     R1,
     R2,
     R3,
@@ -64,6 +66,7 @@ from manifpy import (
      (RxSO3, RxSO3Tangent),
      (Sim2, Sim2Tangent),
      (Sim3, Sim3Tangent),
+     (DHu, DHuTangent),
     ]
 )
 class TestCommon:

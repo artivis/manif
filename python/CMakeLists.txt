@@ -8,6 +8,7 @@ pybind11_add_module(manifpy MODULE
   bindings_sim3.cpp
   bindings_se2.cpp
   bindings_se3.cpp
+  bindings_dhu.cpp
   bindings_se_2_3.cpp
   bindings_sgal3.cpp
   bindings_manif.cpp

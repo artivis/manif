@@ -12,6 +12,7 @@
 #include "manif/RxSO3.h"
 #include "manif/SE3.h"
 #include "manif/Sim3.h"
+#include "manif/DHu.h"
 #include "manif/Rn.h"
 #include "manif/SE_2_3.h"
 #include "manif/SGal3.h"
