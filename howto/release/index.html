@@ -1,0 +1,597 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Issue a new release" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://artivis.github.io/manif/howto/release/" />
+<meta property="og:site_name" content="manif" />
+<meta property="og:description" content="This guide shows maintainers how to publish a new manif version X.Y.Z: set the version, update the changelog, commit, tag, push, and create a GitHub release. Prerequisites: Push access to artivis/m..." />
+<meta property="og:image" content="https://assets.ubuntu.com/v1/253da317-image-document-ubuntudocs.svg" />
+<meta property="og:image:alt" content="manif" />
+<meta name="description" content="This guide shows maintainers how to publish a new manif version X.Y.Z: set the version, update the changelog, commit, tag, push, and create a GitHub release. Prerequisites: Push access to artivis/m..." />
+
+    <meta property="article:modified_time" content="2026-12-28T15:37:56+00:00" /><link rel="index" title="Index" href="../../genindex/"><link rel="search" title="Search" href="../../search/"><link rel="next" title="References" href="../../reference/"><link rel="prev" title="Build the documentation" href="../documentation/">
+
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Issue a new release - manif documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/youtube.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/related-links.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/terminal-output.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/contributors.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=022106c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/header.css?v=a8078839" />
+    <link rel="stylesheet" type="text/css" href="../../_static/github_issue_links.css?v=3d761185" />
+    <link rel="stylesheet" type="text/css" href="../../_static/furo_colors.css?v=4cd1adcf" />
+    
+</head>
+  <body>
+    <header id="header" class="p-navigation">
+
+  <div class="p-navigation__nav" role="menubar">
+
+    <ul class="p-navigation__links" role="menu">
+
+      <li>
+        <a class="p-logo" href="https://github.com/artivis/manif" aria-current="page">
+          <img src="../../_static/favicon.png" alt="Logo" class="p-logo-image">
+          <div class="p-logo-text p-heading--4">manif
+          </div>
+        </a>
+      </li>
+
+      <li class="nav-ubuntu-com">
+        <a href="https://github.com/artivis/manif" class="p-navigation__link"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+artivis/manif</a>
+      </li>
+
+      <!-- <li>
+        <a href="#" class="p-navigation__link nav-more-links">More resources</a>
+        <ul class="more-links-dropdown">
+
+          
+
+          
+
+          
+
+          
+          <li>
+            <a href="https://github.com/artivis/manif" class="p-navigation__sub-link p-dropdown__link">GitHub</a>
+          </li>
+          
+
+        </ul>
+      </li> -->
+
+    </ul>
+  </div>
+</header>
+   
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../"><div class="brand">manif documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../">
+  
+  <span class="sidebar-brand-text">manif documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search/" role="search">
+    <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+    <input type="submit" value="Go">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+  <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/cpp/">Getting started in C++</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/python/">Getting started in Python3</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../">How-to</a><input aria-label="Toggle navigation of How-to" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../ceres/">Use with Ceres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tmpl-code/">Write generic code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workshop/">Use the Workshop Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../documentation/">Build the documentation</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Issue a new release</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/">References</a><input aria-label="Toggle navigation of References" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/api-cpp/">C++ API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/examples-cpp/">C++ Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/api-python/">Python3 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/examples-python/">Python3 Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../explanation/">Explanations</a><input aria-label="Toggle navigation of Explanations" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/operations/">Operations on Lie groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/tangent/">Tangent spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/autodiff/">On auto-differentiation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/publication/">Papers &amp; courses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../explanation/projects/">Who uses manif</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/artivis/manif/edit/devel/docs/howto/release.md" title="Contribute to this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Contribute to this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="issue-a-new-release">
+<h1>Issue a new release<a class="headerlink" href="#issue-a-new-release" title="Link to this heading">¶</a></h1>
+<p>This guide shows maintainers how to publish a new <strong>manif</strong> version <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code>:
+set the version, update the changelog, commit, tag, push, and create a GitHub release.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Push access to <code class="docutils literal notranslate"><span class="pre">artivis/manif</span></code>.</p></li>
+<li><p>A clone whose <code class="docutils literal notranslate"><span class="pre">origin</span></code> remote is <code class="docutils literal notranslate"><span class="pre">artivis/manif</span></code>.
+The changelog links are built from the <code class="docutils literal notranslate"><span class="pre">origin</span></code> URL.</p></li>
+<li><p>A clean working tree on <code class="docutils literal notranslate"><span class="pre">devel</span></code>, with all release changes merged and pushed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span></code> and Bash 4 or later.</p></li>
+<li><p>Optional: the <a class="reference external" href="https://cli.github.com/">GitHub CLI</a> (<code class="docutils literal notranslate"><span class="pre">gh</span></code>). The last step also shows the web alternative.</p></li>
+</ul>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading">¶</a></h2>
+<p>In all commands, replace <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> with the version you are releasing.
+Run the commands from the repository root.</p>
+<section id="check-the-preconditions">
+<h3>1. Check the preconditions<a class="headerlink" href="#check-the-preconditions" title="Link to this heading">¶</a></h3>
+<p>Switch to the release branch and update it, including the tags:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>switch<span class="w"> </span>devel
+git<span class="w"> </span>pull<span class="w"> </span>--ff-only
+git<span class="w"> </span>fetch<span class="w"> </span>--tags
+</pre></div>
+</div>
+<p>Check that no tracked file has uncommitted changes, that the tag does not exist,
+and that the changelog has no section for this version:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--porcelain<span class="w"> </span>--untracked-files<span class="o">=</span>no
+git<span class="w"> </span>tag<span class="w"> </span>--list<span class="w"> </span>X.Y.Z
+grep<span class="w"> </span><span class="s1">'^X\.Y\.Z ('</span><span class="w"> </span>CHANGELOG.rst
+</pre></div>
+</div>
+<p>All three commands must print nothing.</p>
+</section>
+<section id="set-the-version">
+<h3>2. Set the version<a class="headerlink" href="#set-the-version" title="Link to this heading">¶</a></h3>
+<p>Edit these files, if they exist:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>: <code class="docutils literal notranslate"><span class="pre">project(manif</span> <span class="pre">VERSION</span> <span class="pre">X.Y.Z</span> <span class="pre">LANGUAGES</span> <span class="pre">CXX)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">package.xml</span></code>: <code class="docutils literal notranslate"><span class="pre">&lt;version&gt;X.Y.Z&lt;/version&gt;</span></code></p></li>
+</ul>
+<p>Do not commit yet. The version and the changelog go into the same commit.</p>
+</section>
+<section id="update-the-changelog">
+<h3>3. Update the changelog<a class="headerlink" href="#update-the-changelog" title="Link to this heading">¶</a></h3>
+<p>Prepend the new section to <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tools/generate-changelog<span class="w"> </span>--next<span class="w"> </span>X.Y.Z<span class="w"> </span>--append<span class="w"> </span>--out<span class="w"> </span>CHANGELOG.rst
+</pre></div>
+</div>
+<p>Run this command once. Because <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> is not tagged yet, the new section covers
+the commits from the last version in <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code> to <code class="docutils literal notranslate"><span class="pre">HEAD</span></code>.</p>
+<p>By default, the section lists only the merge commits in that range.
+To list every commit, add <code class="docutils literal notranslate"><span class="pre">--all-commits</span></code>.
+In both cases, the <code class="docutils literal notranslate"><span class="pre">Contributors</span></code> line names the authors of all commits in the range.</p>
+<p>Review the new section:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>CHANGELOG.rst
+</pre></div>
+</div>
+<p>Check in particular:</p>
+<ul class="simple">
+<li><p>The date in the heading is the date of the latest commit, not necessarily today.</p></li>
+<li><p>The section has the expected entries.</p></li>
+<li><p>Links of the form <code class="docutils literal notranslate"><span class="pre">`#NNN</span> <span class="pre">&lt;URL&gt;`_</span></code> point to the right issue or pull request.</p></li>
+<li><p>No <code class="docutils literal notranslate"><span class="pre">#NNNNNN</span></code> inside backticks was turned into a broken link. Fix such lines by hand.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">Contributors</span></code> line lists the expected authors.</p></li>
+</ul>
+</section>
+<section id="commit-the-release">
+<h3>4. Commit the release<a class="headerlink" href="#commit-the-release" title="Link to this heading">¶</a></h3>
+<p>Commit the version files and the changelog together.
+The commit message must be exactly the version,
+because the changelog generator skips a commit whose subject equals the tag name.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>CMakeLists.txt<span class="w"> </span>package.xml<span class="w"> </span>CHANGELOG.rst
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"X.Y.Z"</span>
+</pre></div>
+</div>
+<p>Leave out of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> any version file that does not exist.</p>
+</section>
+<section id="create-the-release-tag">
+<h3>5. Create the release tag<a class="headerlink" href="#create-the-release-tag" title="Link to this heading">¶</a></h3>
+<p>Create an annotated tag on the release commit:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>X.Y.Z<span class="w"> </span>-m<span class="w"> </span><span class="s2">"X.Y.Z"</span>
+</pre></div>
+</div>
+<p>Confirm that the tag points at the commit <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>log<span class="w"> </span>-1<span class="w"> </span>--oneline<span class="w"> </span>X.Y.Z
+</pre></div>
+</div>
+</section>
+<section id="push-the-branch-and-the-tag">
+<h3>6. Push the branch and the tag<a class="headerlink" href="#push-the-branch-and-the-tag" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>devel
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>X.Y.Z
+</pre></div>
+</div>
+<p>Pushing the tag triggers the <code class="docutils literal notranslate"><span class="pre">release</span></code> workflow in <code class="docutils literal notranslate"><span class="pre">.github/workflows/release.yml</span></code>,
+which builds the source distribution and the wheel.</p>
+</section>
+<section id="create-the-github-release">
+<h3>7. Create the GitHub release<a class="headerlink" href="#create-the-github-release" title="Link to this heading">¶</a></h3>
+<p>Extract the new section, without its heading, into a temporary notes file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>awk<span class="w"> </span><span class="s1">'/^X\.Y\.Z \(/{f=1; getline; next} /^[0-9]+\.[0-9]+\.[0-9]+ \(/{f=0} f'</span><span class="w"> </span>CHANGELOG.rst<span class="w"> </span>&gt;<span class="w"> </span>release-notes.txt
+</pre></div>
+</div>
+<p>The notes use reStructuredText links, but GitHub renders release descriptions as Markdown.
+Edit <code class="docutils literal notranslate"><span class="pre">release-notes.txt</span></code> and replace each <code class="docutils literal notranslate"><span class="pre">`#NNN</span> <span class="pre">&lt;URL&gt;`_</span></code> with <code class="docutils literal notranslate"><span class="pre">#NNN</span></code>,
+which GitHub links automatically.</p>
+<p>Create the release from the existing tag:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>release<span class="w"> </span>create<span class="w"> </span>X.Y.Z<span class="w"> </span>--verify-tag<span class="w"> </span>--title<span class="w"> </span><span class="s2">"X.Y.Z"</span><span class="w"> </span>--notes-file<span class="w"> </span>release-notes.txt
+rm<span class="w"> </span>release-notes.txt
+</pre></div>
+</div>
+<p>To use the web interface instead of <code class="docutils literal notranslate"><span class="pre">gh</span></code>, open
+<code class="docutils literal notranslate"><span class="pre">https://github.com/artivis/manif/releases/new</span></code>,
+select the tag <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code>, set the title to <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code>,
+paste the contents of <code class="docutils literal notranslate"><span class="pre">release-notes.txt</span></code> into the description, and publish.
+Then delete <code class="docutils literal notranslate"><span class="pre">release-notes.txt</span></code>.</p>
+</section>
+</section>
+<section id="verify">
+<h2>Verify<a class="headerlink" href="#verify" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>The <a class="reference external" href="https://github.com/artivis/manif/releases">releases page</a> lists <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> as the latest release.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">release</span></code> workflow run for the tag in the <a class="reference external" href="https://github.com/artivis/manif/actions/workflows/release.yml">Actions tab</a> succeeds.</p></li>
+<li><p>On <code class="docutils literal notranslate"><span class="pre">devel</span></code>, <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code> contains the <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> section,
+and <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">package.xml</span></code> state version <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code>.</p></li>
+</ul>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">error:</span> <span class="pre">could</span> <span class="pre">not</span> <span class="pre">determine</span> <span class="pre">next</span> <span class="pre">version</span> <span class="pre">after</span> <span class="pre">...</span></code>: <code class="docutils literal notranslate"><span class="pre">--next</span> <span class="pre">X.Y.Z</span></code> is missing
+from the command in step 3. Run the command again with it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">error:</span> <span class="pre">could</span> <span class="pre">not</span> <span class="pre">determine</span> <span class="pre">last</span> <span class="pre">version</span> <span class="pre">from</span> <span class="pre">CHANGELOG.rst</span></code>: the file has no version
+heading of the form <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span> <span class="pre">(YYYY-MM-DD)</span></code>. Check the file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">error:</span> <span class="pre">no</span> <span class="pre">version</span> <span class="pre">tags</span> <span class="pre">found</span></code>: the clone has no tags. Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">--tags</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fatal:</span> <span class="pre">ambiguous</span> <span class="pre">argument</span> <span class="pre">'...HEAD'</span></code>: the tag for the last version in <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code>
+is missing locally. The generator still writes the file, but the new section is empty.
+Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span> <span class="pre">CHANGELOG.rst</span></code> and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">--tags</span></code>, then repeat step 3.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code> has two <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> sections: step 3 ran twice.
+Run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span> <span class="pre">CHANGELOG.rst</span></code>, then repeat step 3.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">release</span> <span class="pre">create</span></code> fails with <code class="docutils literal notranslate"><span class="pre">tag</span> <span class="pre">...</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">exist</span></code>: the tag was not pushed.
+Repeat step 6.</p></li>
+</ul>
+</section>
+<section id="shortcut-prepare-the-release-with-a-script">
+<h2>Shortcut: prepare the release with a script<a class="headerlink" href="#shortcut-prepare-the-release-with-a-script" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tools/prepare-release</span></code> performs steps 2 to 5 for you.
+Do step 1 first: the script does not check which branch you are on or whether it is up to date.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tools/prepare-release<span class="w"> </span>-s<span class="w">   </span><span class="c1"># or -m, -l</span>
+</pre></div>
+</div>
+<p>The script takes exactly one of these options and computes <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> from the latest version tag,
+not from the version files. For example, if the latest tag is <code class="docutils literal notranslate"><span class="pre">0.0.5</span></code>:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Increments</p></th>
+<th class="head"><p>New version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-s</span></code>, <code class="docutils literal notranslate"><span class="pre">--bump-minor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Z</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0.6</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-m</span></code>, <code class="docutils literal notranslate"><span class="pre">--bump-major</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Y</span></code>, and resets <code class="docutils literal notranslate"><span class="pre">Z</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.1.0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-l</span></code>, <code class="docutils literal notranslate"><span class="pre">--bump-version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">X</span></code>, and resets <code class="docutils literal notranslate"><span class="pre">Y</span></code> and <code class="docutils literal notranslate"><span class="pre">Z</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0.0</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The script:</p>
+<ol class="arabic simple">
+<li><p>Stops if <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> is detached or already tagged as a release, tracked files have uncommitted changes,
+there is no version tag, or <code class="docutils literal notranslate"><span class="pre">CHANGELOG.rst</span></code> already has an <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> section.</p></li>
+<li><p>Sets the version in <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">package.xml</span></code>, if they exist.</p></li>
+<li><p>Runs the changelog generator with its default options, so the entries are merge commits only.</p></li>
+<li><p>Commits the changes with the message <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code>.</p></li>
+<li><p>Creates the annotated tag <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> on that commit.</p></li>
+<li><p>Prints the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--atomic</span> <span class="pre">origin</span> <span class="pre">&lt;current-branch&gt;</span> <span class="pre">X.Y.Z</span></code> command.
+It does not run it.</p></li>
+</ol>
+<p>Review the commit, using the changelog checks from <a class="reference internal" href="#3-update-the-changelog"><span class="xref myst">step 3</span></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>show<span class="w"> </span>HEAD
+</pre></div>
+</div>
+<p>To fix something, edit the file, amend the commit, and move the tag to the new commit:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>commit<span class="w"> </span>-a<span class="w"> </span>--amend<span class="w"> </span>--no-edit
+git<span class="w"> </span>tag<span class="w"> </span>-f<span class="w"> </span>-a<span class="w"> </span>X.Y.Z<span class="w"> </span>-m<span class="w"> </span><span class="s2">"X.Y.Z"</span>
+</pre></div>
+</div>
+<p>Then continue with <a class="reference internal" href="#6-push-the-branch-and-the-tag"><span class="xref myst">step 6</span></a> to push
+and create the GitHub release.</p>
+<p>The checks in item 1 stop the script before it changes anything.
+If the script fails before it commits, discard its partial changes before you run it again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>restore<span class="w"> </span>--staged<span class="w"> </span>--worktree<span class="w"> </span>CMakeLists.txt<span class="w"> </span>package.xml<span class="w"> </span>CHANGELOG.rst
+</pre></div>
+</div>
+<p>If only the tag failed, the release commit exists.
+Create the tag as described in <a class="reference internal" href="#5-create-the-release-tag"><span class="xref myst">step 5</span></a>.</p>
+<p>If it reports <code class="docutils literal notranslate"><span class="pre">could</span> <span class="pre">not</span> <span class="pre">set</span> <span class="pre">the</span> <span class="pre">version</span> <span class="pre">in</span> <span class="pre">FILE</span></code>, check that the file contains
+the version line shown in <a class="reference internal" href="#2-set-the-version"><span class="xref myst">step 2</span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+   
+
+<div class="related-pages">
+  
+  
+    
+  
+  
+  
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div class="copyright">
+        &copy; 2026 MIT license, artivis 
+    </div><div class="last-updated">
+      Last updated on Dec 28, 2026</div>
+  </div>
+  <div>
+   
+  </div>
+  <div class="right-details">
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+<div class="toc-sticky toc-scroll">
+   
+    <div class="toc-title-container">
+      <span class="toc-title">
+       Contents
+      </span>
+    </div>
+    <div class="toc-tree-container">
+      <div class="toc-tree">
+        <ul>
+<li><a class="reference internal" href="#">Issue a new release</a><ul>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#steps">Steps</a><ul>
+<li><a class="reference internal" href="#check-the-preconditions">1. Check the preconditions</a></li>
+<li><a class="reference internal" href="#set-the-version">2. Set the version</a></li>
+<li><a class="reference internal" href="#update-the-changelog">3. Update the changelog</a></li>
+<li><a class="reference internal" href="#commit-the-release">4. Commit the release</a></li>
+<li><a class="reference internal" href="#create-the-release-tag">5. Create the release tag</a></li>
+<li><a class="reference internal" href="#push-the-branch-and-the-tag">6. Push the branch and the tag</a></li>
+<li><a class="reference internal" href="#create-the-github-release">7. Create the GitHub release</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#verify">Verify</a></li>
+<li><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li><a class="reference internal" href="#shortcut-prepare-the-release-with-a-script">Shortcut: prepare the release with a script</a></li>
+</ul>
+</li>
+</ul>
+
+      </div>
+    </div>
+   
+    
+  </div>
+
+    </aside>
+  </div>
+</div><script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=a5603611"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/contributors.js"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=45188005"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/header-nav.js?v=e117ad08"></script>
+    
+<script>
+  const github_url = "https://github.com/artivis/manif";
+  const feedback_link = "";
+</script>
+</body>
+</html>

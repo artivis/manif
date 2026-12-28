@@ -12,23 +12,23 @@
 <meta property="og:image:alt" content="manif" />
 <meta name="description" content="The manif package differentiates Jacobians with respect to a perturbation on the local tangent space. Jacobians: In Ceres ’ framework, the computation of the Jacobian with respect to a local pertur..." />
 
-    <meta property="article:modified_time" content="2025-03-26T20:37:59+00:00" /><link rel="index" title="Index" href="../../genindex/"><link rel="search" title="Search" href="../../search/"><link rel="next" title="Write generic code" href="../tmpl-code/"><link rel="prev" title="How-to" href="../">
+    <meta property="article:modified_time" content="2026-12-28T23:39:52+00:00" /><link rel="index" title="Index" href="../../genindex/"><link rel="search" title="Search" href="../../search/"><link rel="next" title="Write generic code" href="../tmpl-code/"><link rel="prev" title="How-to" href="../">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>Use with Ceres - manif documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/youtube.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/related-links.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/terminal-output.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/contributors.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e189117a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=022106c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/header.css?v=a8078839" />
     <link rel="stylesheet" type="text/css" href="../../_static/github_issue_links.css?v=3d761185" />
-    <link rel="stylesheet" type="text/css" href="../../_static/furo_colors.css?v=825fec6f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/furo_colors.css?v=4cd1adcf" />
     
 </head>
   <body>
@@ -237,7 +237,9 @@ artivis/manif</a>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="../">How-to</a><input aria-label="Toggle navigation of How-to" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Use with Ceres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../tmpl-code/">Write generic code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workshop/">Use the Workshop Environment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../documentation/">Build the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../release/">Issue a new release</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/">References</a><input aria-label="Toggle navigation of References" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -304,13 +306,13 @@ make sure to read the <a class="reference internal" href="../../explanation/auto
 </div>
 <section id="jacobians">
 <h2>Jacobians<a class="headerlink" href="#jacobians" title="Link to this heading">¶</a></h2>
-<p>In <a class="reference external" href="http://ceres-solver.org/"><code class="docutils literal notranslate"><span class="pre">Ceres</span></code></a>’ framework,
+<p>In <a class="reference external" href="https://ceres-solver.github.io/ceres-solver/"><code class="docutils literal notranslate"><span class="pre">Ceres</span></code></a>’ framework,
 the computation of the Jacobian with respect to a
 local perturbation on the tangent space is decoupled
 in two folds as explained hereafter.</p>
 <section id="cost-function">
 <h3>Cost function<a class="headerlink" href="#cost-function" title="Link to this heading">¶</a></h3>
-<p>A Ceres <a class="reference external" href="http://ceres-solver.org/nnls_modeling.html#costfunction"><code class="docutils literal notranslate"><span class="pre">CostFunction</span></code></a>
+<p>A Ceres <a class="reference external" href="https://ceres-solver.github.io/ceres-solver/nnls_modeling.html#costfunction"><code class="docutils literal notranslate"><span class="pre">CostFunction</span></code></a>
 is a class implementing a function <span class="math notranslate nohighlight">\(f({\bf\mathcal{X}})\)</span> such as,</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">QuadraticCostFunction</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">ceres</span><span class="o">::</span><span class="n">SizedCostFunction</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w"> </span><span class="k">public</span><span class="o">:</span>
@@ -334,7 +336,7 @@ is a class implementing a function <span class="math notranslate nohighlight">\(
 </section>
 <section id="local-parameterization">
 <h3>Local parameterization<a class="headerlink" href="#local-parameterization" title="Link to this heading">¶</a></h3>
-<p>In Ceres, a <a class="reference external" href="http://ceres-solver.org/nnls_modeling.html#localparameterization"><code class="docutils literal notranslate"><span class="pre">LocalParameterization</span></code></a> can be associated to a state.
+<p>In Ceres, a <a class="reference external" href="https://ceres-solver.github.io/ceres-solver/nnls_modeling.html#localparameterization"><code class="docutils literal notranslate"><span class="pre">LocalParameterization</span></code></a> can be associated to a state.
 For instance:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Eigen</span><span class="o">::</span><span class="n">Quaterniond</span><span class="w"> </span><span class="n">my_state</span><span class="p">;</span>
 
@@ -359,7 +361,7 @@ of the optimization. If also computes the associated Jacobian which is evaluated
 since it provides directly the final Jacobian.</p>
 <p>However, one still wants to use <strong>manif</strong> with in a <code class="docutils literal notranslate"><span class="pre">Ceres</span></code>-based project.
 To that end, <strong>manif</strong> is compliant with <code class="docutils literal notranslate"><span class="pre">Ceres</span></code>
-auto-differentiation and the <a class="reference external" href="http://ceres-solver.org/automatic_derivatives.html#dual-numbers-jets"><code class="docutils literal notranslate"><span class="pre">ceres::Jet</span></code></a> type.</p>
+auto-differentiation and the <a class="reference external" href="https://ceres-solver.github.io/ceres-solver/automatic_derivatives.html#dual-numbers-jets"><code class="docutils literal notranslate"><span class="pre">ceres::Jet</span></code></a> type.</p>
 <p>Below are presented two small examples illustrating how <strong>manif</strong> can be used with <code class="docutils literal notranslate"><span class="pre">Ceres</span></code>.</p>
 </section>
 </section>
@@ -425,7 +427,7 @@ we compute an average from 4 points in <code class="docutils literal notranslate
 <span class="c1">// The cost function computes the distance between</span>
 <span class="c1">// the desired state and the current state</span>
 
-<span class="c1">// Create 4 objectives which are &#39;close&#39; in SE2.</span>
+<span class="c1">// Create 4 objectives which are 'close' in SE2.</span>
 <span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ceres</span><span class="o">::</span><span class="n">CostFunction</span><span class="o">&gt;</span><span class="w"> </span><span class="n">obj_pi_over_4</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">manif</span><span class="o">::</span><span class="n">make_objective_autodiff</span><span class="o">&lt;</span><span class="n">SE2d</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">    </span><span class="n">M_PI</span><span class="o">/</span><span class="mf">4.</span><span class="p">);</span>
 <span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ceres</span><span class="o">::</span><span class="n">CostFunction</span><span class="o">&gt;</span><span class="w"> </span><span class="n">obj_3_pi_over_8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">manif</span><span class="o">::</span><span class="n">make_objective_autodiff</span><span class="o">&lt;</span><span class="n">SE2d</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">3.</span><span class="o">*</span><span class="n">M_PI</span><span class="o">/</span><span class="mf">8.</span><span class="p">);</span>
 <span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ceres</span><span class="o">::</span><span class="n">CostFunction</span><span class="o">&gt;</span><span class="w"> </span><span class="n">obj_5_pi_over_8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">manif</span><span class="o">::</span><span class="n">make_objective_autodiff</span><span class="o">&lt;</span><span class="n">SE2d</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">5.</span><span class="o">*</span><span class="n">M_PI</span><span class="o">/</span><span class="mf">8.</span><span class="p">);</span>
@@ -437,19 +439,19 @@ we compute an average from 4 points in <code class="docutils literal notranslate
 
 <span class="c1">// Add residual blocks to ceres problem</span>
 <span class="n">problem</span><span class="p">.</span><span class="n">AddResidualBlock</span><span class="p">(</span>
-<span class="w">  </span><span class="n">obj_pi_over_4</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">data</span><span class="p">()</span>
+<span class="w">  </span><span class="n">obj_pi_over_4</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">data</span><span class="p">()</span>
 <span class="p">);</span>
 
 <span class="n">problem</span><span class="p">.</span><span class="n">AddResidualBlock</span><span class="p">(</span>
-<span class="w">  </span><span class="n">obj_3_pi_over_8</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">data</span><span class="p">()</span>
+<span class="w">  </span><span class="n">obj_3_pi_over_8</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">data</span><span class="p">()</span>
 <span class="p">);</span>
 
 <span class="n">problem</span><span class="p">.</span><span class="n">AddResidualBlock</span><span class="p">(</span>
-<span class="w">  </span><span class="n">obj_5_pi_over_8</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w">  </span><span class="n">average_state</span><span class="p">.</span><span class="n">data</span><span class="p">()</span>
+<span class="w">  </span><span class="n">obj_5_pi_over_8</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w">  </span><span class="n">average_state</span><span class="p">.</span><span class="n">data</span><span class="p">()</span>
 <span class="p">);</span>
 
 <span class="n">problem</span><span class="p">.</span><span class="n">AddResidualBlock</span><span class="p">(</span>
-<span class="w">  </span><span class="n">obj_3_pi_over_4</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">data</span><span class="p">()</span>
+<span class="w">  </span><span class="n">obj_3_pi_over_4</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">data</span><span class="p">()</span>
 <span class="p">);</span>
 
 <span class="c1">// We use a second manif helper that creates a ceres local parameterization</span>
@@ -466,12 +468,12 @@ we compute an average from 4 points in <code class="docutils literal notranslate
 <span class="n">ceres</span><span class="o">::</span><span class="n">Solver</span><span class="o">::</span><span class="n">Summary</span><span class="w"> </span><span class="n">summary</span><span class="p">;</span>
 <span class="n">ceres</span><span class="o">::</span><span class="n">Solve</span><span class="p">(</span><span class="n">options</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">summary</span><span class="p">);</span>
 
-<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;summary:</span><span class="se">\n</span><span class="s">&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">summary</span><span class="p">.</span><span class="n">FullReport</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"summary:</span><span class="se">\n</span><span class="s">"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">summary</span><span class="p">.</span><span class="n">FullReport</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 
-<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Average state:</span><span class="se">\n</span><span class="s">x:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">x</span><span class="p">()</span>
-<span class="w">  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">y:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">y</span><span class="p">()</span>
-<span class="w">  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">t:&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">angle</span><span class="p">()</span>
-<span class="w">  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Average state:</span><span class="se">\n</span><span class="s">x:"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">x</span><span class="p">()</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">y:"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">y</span><span class="p">()</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">t:"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">average_state</span><span class="p">.</span><span class="n">angle</span><span class="p">()</span>
+<span class="w">  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n\n</span><span class="s">"</span><span class="p">;</span>
 </pre></div>
 </div>
 </section>
@@ -494,11 +496,9 @@ we compute an average from 4 points in <code class="docutils literal notranslate
 <div class="bottom-of-page">
   <div class="left-details">
     <div class="copyright">
-        Copyright &#169; 2025 MIT license, artivis
-    </div>
-
-    <div class="last-updated">
-      Last updated on Mar 26, 2025</div>
+        &copy; 2026 MIT license, artivis 
+    </div><div class="last-updated">
+      Last updated on Dec 28, 2026</div>
   </div>
   <div>
    
@@ -544,19 +544,20 @@ we compute an average from 4 points in <code class="docutils literal notranslate
 </div><script src="../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
     <script src="../../_static/documentation_options.js?v=a5603611"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/contributors.js"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=45188005"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../_static/header-nav.js?v=e117ad08"></script>
     
 <script>
   const github_url = "https://github.com/artivis/manif";
+  const feedback_link = "";
 </script>
 </body>
 </html>

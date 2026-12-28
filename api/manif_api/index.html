@@ -14,21 +14,21 @@
 
     <meta property="article:modified_time" content="2025-03-26T20:37:59+00:00" /><link rel="index" title="Index" href="../../genindex/"><link rel="search" title="Search" href="../../search/">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>C++ API - manif documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/youtube.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/related-links.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/terminal-output.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/contributors.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e189117a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=022106c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/header.css?v=a8078839" />
     <link rel="stylesheet" type="text/css" href="../../_static/github_issue_links.css?v=3d761185" />
-    <link rel="stylesheet" type="text/css" href="../../_static/furo_colors.css?v=825fec6f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/furo_colors.css?v=4cd1adcf" />
     
 </head>
   <body>
@@ -237,7 +237,9 @@ artivis/manif</a>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../howto/">How-to</a><input aria-label="Toggle navigation of How-to" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../howto/ceres/">Use with Ceres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../howto/tmpl-code/">Write generic code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/workshop/">Use the Workshop Environment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../howto/documentation/">Build the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/release/">Issue a new release</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/">References</a><input aria-label="Toggle navigation of References" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -526,6 +528,7 @@ artivis/manif</a>
 <li><p><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_dual_3_01_scalar_00_01_g_01_4_01_4/#exhale-struct-structmanif-1-1-constants-3-01autodiff-1-1detail-1-1-dual-3-01-scalar-00-01-g-01-4-01-4"><span class="std std-ref">Template Struct Constants&lt; autodiff::detail::Dual&lt; Scalar, G &gt; &gt;</span></a></p></li>
 <li><p><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_real_3_01_n_00_01_t_01_4_01_4/#exhale-struct-structmanif-1-1-constants-3-01autodiff-1-1detail-1-1-real-3-01-n-00-01-t-01-4-01-4"><span class="std std-ref">Template Struct Constants&lt; autodiff::detail::Real&lt; N, T &gt; &gt;</span></a></p></li>
 <li><p><a class="reference internal" href="../structmanif_1_1_constants_3_01ceres_1_1_jet_3_01___scalar_00_01_n_01_4_01_4/#exhale-struct-structmanif-1-1-constants-3-01ceres-1-1-jet-3-01-scalar-00-01-n-01-4-01-4"><span class="std std-ref">Template Struct Constants&lt; ceres::Jet&lt; _Scalar, N &gt; &gt;</span></a></p></li>
+<li><p><a class="reference internal" href="../structmanif_1_1invalid__argument/#exhale-struct-structmanif-1-1invalid-argument"><span class="std std-ref">Struct invalid_argument</span></a></p></li>
 <li><p><a class="reference internal" href="../structmanif_1_1_lie_group_base/#exhale-struct-structmanif-1-1-lie-group-base"><span class="std std-ref">Template Struct LieGroupBase</span></a></p></li>
 <li><p><a class="reference internal" href="../structmanif_1_1_rn/#exhale-struct-structmanif-1-1-rn"><span class="std std-ref">Template Struct Rn</span></a></p></li>
 <li><p><a class="reference internal" href="../structmanif_1_1_rn_base/#exhale-struct-structmanif-1-1-rn-base"><span class="std std-ref">Template Struct RnBase</span></a></p></li>
@@ -557,12 +560,11 @@ artivis/manif</a>
 <li><p><a class="reference internal" href="../structmanif_1_1_s_o3_tangent/#exhale-struct-structmanif-1-1-s-o3-tangent"><span class="std std-ref">Template Struct SO3Tangent</span></a></p></li>
 <li><p><a class="reference internal" href="../structmanif_1_1_s_o3_tangent_base/#exhale-struct-structmanif-1-1-s-o3-tangent-base"><span class="std std-ref">Template Struct SO3TangentBase</span></a></p></li>
 <li><p><a class="reference internal" href="../structmanif_1_1_tangent_base/#exhale-struct-structmanif-1-1-tangent-base"><span class="std std-ref">Template Struct TangentBase</span></a></p></li>
+<li><p><a class="reference internal" href="../classmanif_1_1_ceres_constraint_functor/#exhale-class-classmanif-1-1-ceres-constraint-functor"><span class="std std-ref">Template Class CeresConstraintFunctor</span></a></p></li>
 <li><p><a class="reference internal" href="../classmanif_1_1_ceres_local_parameterization_functor/#exhale-class-classmanif-1-1-ceres-local-parameterization-functor"><span class="std std-ref">Template Class CeresLocalParameterizationFunctor</span></a></p></li>
 <li><p><a class="reference internal" href="../classmanif_1_1_ceres_manifold_functor/#exhale-class-classmanif-1-1-ceres-manifold-functor"><span class="std std-ref">Template Class CeresManifoldFunctor</span></a></p></li>
 <li><p><a class="reference internal" href="../classmanif_1_1_ceres_objective_functor/#exhale-class-classmanif-1-1-ceres-objective-functor"><span class="std std-ref">Template Class CeresObjectiveFunctor</span></a></p></li>
 <li><p><a class="reference internal" href="../enum_interpolation_8h_1a911794f2f9314606a19dbfe9e5c25d9b/#exhale-enum-interpolation-8h-1a911794f2f9314606a19dbfe9e5c25d9b"><span class="std std-ref">Enum INTERP_METHOD</span></a></p></li>
-<li><p><a class="reference internal" href="../structmanif_1_1invalid__argument/#exhale-struct-structmanif-1-1invalid-argument"><span class="std std-ref">Struct invalid_argument</span></a></p></li>
-<li><p><a class="reference internal" href="../classmanif_1_1_ceres_constraint_functor/#exhale-class-classmanif-1-1-ceres-constraint-functor"><span class="std std-ref">Template Class CeresConstraintFunctor</span></a></p></li>
 </ul>
 </dd>
 </dl>
@@ -751,7 +753,7 @@ artivis/manif</a>
 <h3>Namespaces<a class="headerlink" href="#namespaces" title="Link to this heading">¶</a></h3>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../namespace_&#64;3/">Namespace &#64;3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../namespace_&#64;302033365025252361024271040264252175312140102065/">Namespace &#64;302033365025252361024271040264252175312140102065</a></li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
@@ -786,6 +788,7 @@ artivis/manif</a>
 <li class="toctree-l2"><a class="reference internal" href="../namespace_manif/#enums">Enums</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../namespace_manif/#functions">Functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../namespace_manif/#typedefs">Typedefs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../namespace_manif/#variables">Variables</a></li>
 </ul>
 </li>
 </ul>
@@ -804,6 +807,7 @@ artivis/manif</a>
 <li class="toctree-l2"><a class="reference internal" href="../namespace_manif__internal/#classes">Classes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../namespace_manif__internal/#functions">Functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../namespace_manif__internal/#typedefs">Typedefs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../namespace_manif__internal/#variables">Variables</a></li>
 </ul>
 </li>
 </ul>
@@ -936,6 +940,7 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_bundle_tangent/#_CPPv4NK5manif13BundleTangent6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_bundle_tangent/#_CPPv4N5manif13BundleTangent13BundleTangentEDpRKN2_TI7_ScalarE7TangentE"><code class="docutils literal notranslate"><span class="pre">BundleTangent()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_bundle_tangent/#_CPPv4I0EN5manif13BundleTangent13BundleTangentERK11TangentBaseI13_DerivedOtherE"><code class="docutils literal notranslate"><span class="pre">BundleTangent()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_bundle_tangent/#_CPPv4N5manif13BundleTangent10BundleSizeE"><code class="docutils literal notranslate"><span class="pre">BundleSize</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_bundle_tangent/#_CPPv4I_DpiEN5manif13BundleTangent13BundleTangentEN8internal6intseqIDp4_IdxEEDpRKN2_TI7_ScalarE7TangentE"><code class="docutils literal notranslate"><span class="pre">BundleTangent()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_bundle_tangent/#_CPPv4N5manif13BundleTangent5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
@@ -1011,6 +1016,9 @@ artivis/manif</a>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_dual_3_01_scalar_00_01_g_01_4_01_4/#struct-documentation">Struct Documentation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_dual_3_01_scalar_00_01_g_01_4_01_4/#_CPPv4I00EN5manif9ConstantsIN8autodiff6detail4DualI6Scalar1GEEEE"><code class="docutils literal notranslate"><span class="pre">manif::Constants&lt;</span> <span class="pre">autodiff::detail::Dual&lt;</span> <span class="pre">Scalar,</span> <span class="pre">G</span> <span class="pre">&gt;</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_dual_3_01_scalar_00_01_g_01_4_01_4/#_CPPv4N5manif9ConstantsIN8autodiff6detail4DualI6Scalar1GEEE3epsE"><code class="docutils literal notranslate"><span class="pre">eps</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_dual_3_01_scalar_00_01_g_01_4_01_4/#_CPPv4N5manif9ConstantsIN8autodiff6detail4DualI6Scalar1GEEE8eps_sqrtE"><code class="docutils literal notranslate"><span class="pre">eps_sqrt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_dual_3_01_scalar_00_01_g_01_4_01_4/#_CPPv4N5manif9ConstantsIN8autodiff6detail4DualI6Scalar1GEEE6to_radE"><code class="docutils literal notranslate"><span class="pre">to_rad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_dual_3_01_scalar_00_01_g_01_4_01_4/#_CPPv4N5manif9ConstantsIN8autodiff6detail4DualI6Scalar1GEEE6to_degE"><code class="docutils literal notranslate"><span class="pre">to_deg</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1025,6 +1033,9 @@ artivis/manif</a>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_real_3_01_n_00_01_t_01_4_01_4/#struct-documentation">Struct Documentation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_real_3_01_n_00_01_t_01_4_01_4/#_CPPv4I_9size_type0EN5manif9ConstantsIN8autodiff6detail4RealI1N1TEEEE"><code class="docutils literal notranslate"><span class="pre">manif::Constants&lt;</span> <span class="pre">autodiff::detail::Real&lt;</span> <span class="pre">N,</span> <span class="pre">T</span> <span class="pre">&gt;</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_real_3_01_n_00_01_t_01_4_01_4/#_CPPv4N5manif9ConstantsIN8autodiff6detail4RealI1N1TEEE3epsE"><code class="docutils literal notranslate"><span class="pre">eps</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_real_3_01_n_00_01_t_01_4_01_4/#_CPPv4N5manif9ConstantsIN8autodiff6detail4RealI1N1TEEE8eps_sqrtE"><code class="docutils literal notranslate"><span class="pre">eps_sqrt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_real_3_01_n_00_01_t_01_4_01_4/#_CPPv4N5manif9ConstantsIN8autodiff6detail4RealI1N1TEEE6to_radE"><code class="docutils literal notranslate"><span class="pre">to_rad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01autodiff_1_1detail_1_1_real_3_01_n_00_01_t_01_4_01_4/#_CPPv4N5manif9ConstantsIN8autodiff6detail4RealI1N1TEEE6to_degE"><code class="docutils literal notranslate"><span class="pre">to_deg</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1039,6 +1050,9 @@ artivis/manif</a>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1_constants_3_01ceres_1_1_jet_3_01___scalar_00_01_n_01_4_01_4/#struct-documentation">Struct Documentation</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1_constants_3_01ceres_1_1_jet_3_01___scalar_00_01_n_01_4_01_4/#_CPPv4I0_iEN5manif9ConstantsIN5ceres3JetI7_Scalar1NEEEE"><code class="docutils literal notranslate"><span class="pre">manif::Constants&lt;</span> <span class="pre">ceres::Jet&lt;</span> <span class="pre">_Scalar,</span> <span class="pre">N</span> <span class="pre">&gt;</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01ceres_1_1_jet_3_01___scalar_00_01_n_01_4_01_4/#_CPPv4N5manif9ConstantsIN5ceres3JetI7_Scalar1NEEE3epsE"><code class="docutils literal notranslate"><span class="pre">eps</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01ceres_1_1_jet_3_01___scalar_00_01_n_01_4_01_4/#_CPPv4N5manif9ConstantsIN5ceres3JetI7_Scalar1NEEE8eps_sqrtE"><code class="docutils literal notranslate"><span class="pre">eps_sqrt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01ceres_1_1_jet_3_01___scalar_00_01_n_01_4_01_4/#_CPPv4N5manif9ConstantsIN5ceres3JetI7_Scalar1NEEE6to_radE"><code class="docutils literal notranslate"><span class="pre">to_rad</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_constants_3_01ceres_1_1_jet_3_01___scalar_00_01_n_01_4_01_4/#_CPPv4N5manif9ConstantsIN5ceres3JetI7_Scalar1NEEE6to_degE"><code class="docutils literal notranslate"><span class="pre">to_deg</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1549,7 +1563,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1has__ljacinv__impl_3_01decltype_07void_07std_1_1declval_3_01_t_01_4_096205e7c54bf5a420429cb428d6b1078/">Template Struct has_ljacinv_impl&lt; decltype(void(std::declval&lt; T &gt;, ().ljacinv())), T &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1has__ljacinv__impl_3_01decltype_07void_07std_1_1declval_3_01_t_01_4_096205e7c54bf5a420429cb428d6b1078/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1has__ljacinv__impl_3_01decltype_07void_07std_1_1declval_3_01_t_01_4_096205e7c54bf5a420429cb428d6b1078/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1has__ljacinv__impl_3_01decltype_07void_07std_1_1declval_3_01_t_01_4_096205e7c54bf5a420429cb428d6b1078/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1has__ljacinv__impl_3_01decltype_07void_07std_1_1declval_3_01_t_01_4_096205e7c54bf5a420429cb428d6b1078/#struct-documentation">Struct Documentation</a><ul>
@@ -1594,7 +1608,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1has__rjacinv__impl_3_01decltype_07void_07std_1_1declval_3_01_t_01_4_0b5725c2846581736956deab1da4469d5/">Template Struct has_rjacinv_impl&lt; decltype(void(std::declval&lt; T &gt;, ().rjacinv())), T &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1has__rjacinv__impl_3_01decltype_07void_07std_1_1declval_3_01_t_01_4_0b5725c2846581736956deab1da4469d5/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1has__rjacinv__impl_3_01decltype_07void_07std_1_1declval_3_01_t_01_4_0b5725c2846581736956deab1da4469d5/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1has__rjacinv__impl_3_01decltype_07void_07std_1_1declval_3_01_t_01_4_0b5725c2846581736956deab1da4469d5/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1has__rjacinv__impl_3_01decltype_07void_07std_1_1declval_3_01_t_01_4_0b5725c2846581736956deab1da4469d5/#struct-documentation">Struct Documentation</a><ul>
@@ -1692,7 +1706,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual0th_01_4/">Template Struct is_ad&lt; autodiff::dual0th &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual0th_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual0th_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual0th_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual0th_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1707,7 +1721,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual1st_01_4/">Template Struct is_ad&lt; autodiff::dual1st &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual1st_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual1st_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual1st_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual1st_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1722,7 +1736,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual2nd_01_4/">Template Struct is_ad&lt; autodiff::dual2nd &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual2nd_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual2nd_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual2nd_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual2nd_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1737,7 +1751,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual3rd_01_4/">Template Struct is_ad&lt; autodiff::dual3rd &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual3rd_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual3rd_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual3rd_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual3rd_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1752,7 +1766,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual4th_01_4/">Template Struct is_ad&lt; autodiff::dual4th &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual4th_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual4th_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual4th_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1dual4th_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1767,7 +1781,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1_real_3_01_n_00_01_t_01_4_01_4/">Template Struct is_ad&lt; autodiff::Real&lt; N, T &gt; &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1_real_3_01_n_00_01_t_01_4_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1_real_3_01_n_00_01_t_01_4_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1_real_3_01_n_00_01_t_01_4_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01autodiff_1_1_real_3_01_n_00_01_t_01_4_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1782,7 +1796,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01ceres_1_1_jet_3_01___scalar_00_01___n_01_4_01_4/">Template Struct is_ad&lt; ceres::Jet&lt; _Scalar, _N &gt; &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01ceres_1_1_jet_3_01___scalar_00_01___n_01_4_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01ceres_1_1_jet_3_01___scalar_00_01___n_01_4_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01ceres_1_1_jet_3_01___scalar_00_01___n_01_4_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01ceres_1_1_jet_3_01___scalar_00_01___n_01_4_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1797,7 +1811,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual0thf_01_4/">Template Struct is_ad&lt; dual0thf &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual0thf_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual0thf_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual0thf_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual0thf_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1812,7 +1826,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual1stf_01_4/">Template Struct is_ad&lt; dual1stf &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual1stf_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual1stf_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual1stf_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual1stf_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1827,7 +1841,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual2ndf_01_4/">Template Struct is_ad&lt; dual2ndf &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual2ndf_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual2ndf_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual2ndf_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual2ndf_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1842,7 +1856,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual3rdf_01_4/">Template Struct is_ad&lt; dual3rdf &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual3rdf_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual3rdf_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual3rdf_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual3rdf_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1857,7 +1871,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual4thf_01_4/">Template Struct is_ad&lt; dual4thf &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual4thf_01_4/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual4thf_01_4/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual4thf_01_4/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__ad_3_01dual4thf_01_4/#struct-documentation">Struct Documentation</a><ul>
@@ -1902,7 +1916,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__manif__group__impl_3_01decltype_07test__lie__group__base_07std_1_2a7e31b6a0009b271f2e8913ab55b44a/">Template Struct is_manif_group_impl&lt; decltype(test_lie_group_base(std::declval&lt; T &gt;, ())), T &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__manif__group__impl_3_01decltype_07test__lie__group__base_07std_1_2a7e31b6a0009b271f2e8913ab55b44a/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__manif__group__impl_3_01decltype_07test__lie__group__base_07std_1_2a7e31b6a0009b271f2e8913ab55b44a/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__manif__group__impl_3_01decltype_07test__lie__group__base_07std_1_2a7e31b6a0009b271f2e8913ab55b44a/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__manif__group__impl_3_01decltype_07test__lie__group__base_07std_1_2a7e31b6a0009b271f2e8913ab55b44a/#struct-documentation">Struct Documentation</a><ul>
@@ -1947,7 +1961,7 @@ artivis/manif</a>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../structmanif_1_1internal_1_1is__manif__tangent__impl_3_01decltype_07test__tangent__base_07std_1_1acf371df7e577828bfd807fb299e3ea2/">Template Struct is_manif_tangent_impl&lt; decltype(test_tangent_base(std::declval&lt; T &gt;, ())), T &gt;</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__manif__tangent__impl_3_01decltype_07test__tangent__base_07std_1_1acf371df7e577828bfd807fb299e3ea2/#inheritance-relationships">Inheritance Relationships</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__manif__tangent__impl_3_01decltype_07test__tangent__base_07std_1_1acf371df7e577828bfd807fb299e3ea2/#base-type">Base Type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../structmanif_1_1internal_1_1is__manif__tangent__impl_3_01decltype_07test__tangent__base_07std_1_1acf371df7e577828bfd807fb299e3ea2/#base-types">Base Types</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../structmanif_1_1internal_1_1is__manif__tangent__impl_3_01decltype_07test__tangent__base_07std_1_1acf371df7e577828bfd807fb299e3ea2/#struct-documentation">Struct Documentation</a><ul>
@@ -4021,6 +4035,14 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4N5manif3SE23SE2ERKN5Eigen9TransformI7_ScalarXL2EEN5Eigen8IsometryEEE"><code class="docutils literal notranslate"><span class="pre">SE2()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4N5manif3SE26coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4NK5manif3SE26coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4NK5manif3SE29transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4NK5manif3SE28rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4N5manif3SE29normalizeEv"><code class="docutils literal notranslate"><span class="pre">normalize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4NK5manif3SE25angleEv"><code class="docutils literal notranslate"><span class="pre">angle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4NK5manif3SE24realEv"><code class="docutils literal notranslate"><span class="pre">real()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4NK5manif3SE24imagEv"><code class="docutils literal notranslate"><span class="pre">imag()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4NK5manif3SE21xEv"><code class="docutils literal notranslate"><span class="pre">x()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4NK5manif3SE21yEv"><code class="docutils literal notranslate"><span class="pre">y()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4N5manif3SE21cE"><code class="docutils literal notranslate"><span class="pre">c</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2/#_CPPv4N5manif3SE25data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
@@ -4082,6 +4104,7 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2_tangent/#_CPPv4N5manif10SE2TangentD0Ev"><code class="docutils literal notranslate"><span class="pre">~SE2Tangent()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2_tangent/#_CPPv4N5manif10SE2Tangent6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2_tangent/#_CPPv4NK5manif10SE2Tangent6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2_tangent/#_CPPv4NK5manif10SE2Tangent5angleEv"><code class="docutils literal notranslate"><span class="pre">angle()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2_tangent/#_CPPv4N5manif10SE2Tangent1yE"><code class="docutils literal notranslate"><span class="pre">y</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e2_tangent/#_CPPv4N5manif10SE2Tangent5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
@@ -4142,6 +4165,9 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e3/#_CPPv4N5manif3SE33SE3ERKN5Eigen9TransformI7_ScalarXL3EEN5Eigen8IsometryEEE"><code class="docutils literal notranslate"><span class="pre">SE3()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e3/#_CPPv4N5manif3SE36coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e3/#_CPPv4NK5manif3SE36coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e3/#_CPPv4NK5manif3SE39transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e3/#_CPPv4NK5manif3SE38rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e3/#_CPPv4N5manif3SE39normalizeEv"><code class="docutils literal notranslate"><span class="pre">normalize()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e3/#_CPPv4N5manif3SE31qE"><code class="docutils literal notranslate"><span class="pre">q</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e3/#_CPPv4N5manif3SE35data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
@@ -4276,6 +4302,8 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e__2__3/#_CPPv4N5manif6SE_2_36SE_2_3ERKN5Eigen9TransformI7_ScalarXL3EEN5Eigen8IsometryEEERK14LinearVelocity"><code class="docutils literal notranslate"><span class="pre">SE_2_3()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e__2__3/#_CPPv4N5manif6SE_2_36coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e__2__3/#_CPPv4NK5manif6SE_2_36coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e__2__3/#_CPPv4NK5manif6SE_2_38rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e__2__3/#_CPPv4N5manif6SE_2_39normalizeEv"><code class="docutils literal notranslate"><span class="pre">normalize()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e__2__3/#_CPPv4N5manif6SE_2_31qE"><code class="docutils literal notranslate"><span class="pre">q</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_e__2__3/#_CPPv4N5manif6SE_2_35data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
@@ -4412,6 +4440,8 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_gal3/#_CPPv4N5manif5SGal35SGal3ERKN5Eigen9TransformI7_ScalarXL3EEN5Eigen8IsometryEEERK14LinearVelocityK6Scalar"><code class="docutils literal notranslate"><span class="pre">SGal3()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_gal3/#_CPPv4N5manif5SGal36coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_gal3/#_CPPv4NK5manif5SGal36coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_gal3/#_CPPv4NK5manif5SGal38rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_gal3/#_CPPv4N5manif5SGal39normalizeEv"><code class="docutils literal notranslate"><span class="pre">normalize()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_gal3/#_CPPv4N5manif5SGal31qE"><code class="docutils literal notranslate"><span class="pre">q</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_gal3/#_CPPv4N5manif5SGal35data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
@@ -4544,6 +4574,10 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2/#_CPPv4N5manif3SO23SO2EK6Scalar"><code class="docutils literal notranslate"><span class="pre">SO2()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2/#_CPPv4N5manif3SO26coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2/#_CPPv4NK5manif3SO26coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2/#_CPPv4NK5manif3SO29transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2/#_CPPv4NK5manif3SO28rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2/#_CPPv4N5manif3SO29normalizeEv"><code class="docutils literal notranslate"><span class="pre">normalize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2/#_CPPv4NK5manif3SO25angleEv"><code class="docutils literal notranslate"><span class="pre">angle()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2/#_CPPv4N5manif3SO24imagE"><code class="docutils literal notranslate"><span class="pre">imag</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2/#_CPPv4N5manif3SO25data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
@@ -4599,6 +4633,7 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2_tangent/#_CPPv4N5manif10SO2TangentD0Ev"><code class="docutils literal notranslate"><span class="pre">~SO2Tangent()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2_tangent/#_CPPv4N5manif10SO2Tangent6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2_tangent/#_CPPv4NK5manif10SO2Tangent6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2_tangent/#_CPPv4NK5manif10SO2Tangent5angleEv"><code class="docutils literal notranslate"><span class="pre">angle()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o2_tangent/#_CPPv4N5manif10SO2Tangent5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -4651,6 +4686,12 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o3/#_CPPv4N5manif3SO33SO3EK6ScalarK6ScalarK6Scalar"><code class="docutils literal notranslate"><span class="pre">SO3()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o3/#_CPPv4N5manif3SO36coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o3/#_CPPv4NK5manif3SO36coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o3/#_CPPv4NK5manif3SO39transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o3/#_CPPv4NK5manif3SO38rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o3/#_CPPv4NK5manif3SO34quatEv"><code class="docutils literal notranslate"><span class="pre">quat()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o3/#_CPPv4N5manif3SO34quatERK18QuaternionDataType"><code class="docutils literal notranslate"><span class="pre">quat()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o3/#_CPPv4N5manif3SO34quatERKN5Eigen10MatrixBaseI13_EigenDerivedEE"><code class="docutils literal notranslate"><span class="pre">quat()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o3/#_CPPv4N5manif3SO39normalizeEv"><code class="docutils literal notranslate"><span class="pre">normalize()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../structmanif_1_1_s_o3/#_CPPv4N5manif3SO35data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -4856,6 +4897,7 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_bundle_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4I0I0EDpEN5Eigen3MapIKN5manif6BundleI7_ScalarDp1TEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">const</span> <span class="pre">manif::Bundle&lt;</span> <span class="pre">_Scalar,</span> <span class="pre">T...</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_bundle_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif6BundleI7_ScalarDp1TEEXL0EEE3MapEPK6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_bundle_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif6BundleI7_ScalarDp1TEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_bundle_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif6BundleI7_ScalarDp1TEEXL0EEE10BundleSizeE"><code class="docutils literal notranslate"><span class="pre">BundleSize</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_bundle_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif6BundleI7_ScalarDp1TEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -4876,6 +4918,7 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_bundle_tangent_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4I0I0EDpEN5Eigen3MapIKN5manif13BundleTangentI7_ScalarDp1TEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">const</span> <span class="pre">manif::BundleTangent&lt;</span> <span class="pre">_Scalar,</span> <span class="pre">T...</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_bundle_tangent_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif13BundleTangentI7_ScalarDp1TEEXL0EEE3MapEPK6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_bundle_tangent_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif13BundleTangentI7_ScalarDp1TEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_bundle_tangent_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif13BundleTangentI7_ScalarDp1TEEXL0EEE10BundleSizeE"><code class="docutils literal notranslate"><span class="pre">BundleSize</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_bundle_tangent_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif13BundleTangentI7_ScalarDp1TEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -4934,6 +4977,13 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4I0EN5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">const</span> <span class="pre">manif::SE2&lt;</span> <span class="pre">_Scalar</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEE3MapEPK6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEE9transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEE5angleEv"><code class="docutils literal notranslate"><span class="pre">angle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEE4realEv"><code class="docutils literal notranslate"><span class="pre">real()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEE4imagEv"><code class="docutils literal notranslate"><span class="pre">imag()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEE1xEv"><code class="docutils literal notranslate"><span class="pre">x()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEE1yEv"><code class="docutils literal notranslate"><span class="pre">y()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif3SE2I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -4973,6 +5023,8 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4I0EN5Eigen3MapIKN5manif3SE3I7_ScalarEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">const</span> <span class="pre">manif::SE3&lt;</span> <span class="pre">_Scalar</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif3SE3I7_ScalarEEXL0EEE3MapEPK6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE3I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE3I7_ScalarEEXL0EEE9transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SE3I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif3SE3I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5012,6 +5064,7 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e__2__3_3_01___scalar_01_4_00_010_01_4/#_CPPv4I0EN5Eigen3MapIKN5manif6SE_2_3I7_ScalarEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">const</span> <span class="pre">manif::SE_2_3&lt;</span> <span class="pre">_Scalar</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e__2__3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif6SE_2_3I7_ScalarEEXL0EEE3MapEPK6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e__2__3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif6SE_2_3I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e__2__3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif6SE_2_3I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_e__2__3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif6SE_2_3I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5089,6 +5142,8 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4I0EN5Eigen3MapIKN5manif3SO2I7_ScalarEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">const</span> <span class="pre">manif::SO2&lt;</span> <span class="pre">_Scalar</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif3SO2I7_ScalarEEXL0EEE3MapEPK6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SO2I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SO2I7_ScalarEEXL0EEE9transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SO2I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif3SO2I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5129,6 +5184,8 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif3SO3I7_ScalarEEXL0EEE3MapEPK6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif3SO3I7_ScalarEEXL0EEE3MapERR3Map"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SO3I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SO3I7_ScalarEEXL0EEE9transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIKN5manif3SO3I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01const_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIKN5manif3SO3I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5168,6 +5225,7 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_bundle_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4I0I0EDpEN5Eigen3MapIN5manif6BundleI7_ScalarDp1TEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">manif::Bundle&lt;</span> <span class="pre">_Scalar,</span> <span class="pre">T...</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_bundle_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif6BundleI7_ScalarDp1TEEXL0EEE3MapEP6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_bundle_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif6BundleI7_ScalarDp1TEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_bundle_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif6BundleI7_ScalarDp1TEEXL0EEE10BundleSizeE"><code class="docutils literal notranslate"><span class="pre">BundleSize</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_bundle_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif6BundleI7_ScalarDp1TEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5188,6 +5246,7 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_bundle_tangent_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4I0I0EDpEN5Eigen3MapIN5manif13BundleTangentI7_ScalarDp1TEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">manif::BundleTangent&lt;</span> <span class="pre">_Scalar,</span> <span class="pre">T...</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_bundle_tangent_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif13BundleTangentI7_ScalarDp1TEEXL0EEE3MapEP6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_bundle_tangent_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif13BundleTangentI7_ScalarDp1TEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_bundle_tangent_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif13BundleTangentI7_ScalarDp1TEEXL0EEE10BundleSizeE"><code class="docutils literal notranslate"><span class="pre">BundleSize</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_bundle_tangent_3_01___scalar_00_01_t_8_8_8_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif13BundleTangentI7_ScalarDp1TEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5246,6 +5305,13 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4I0EN5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">manif::SE2&lt;</span> <span class="pre">_Scalar</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEE3MapEP6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEE9transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEE5angleEv"><code class="docutils literal notranslate"><span class="pre">angle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEE4realEv"><code class="docutils literal notranslate"><span class="pre">real()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEE4imagEv"><code class="docutils literal notranslate"><span class="pre">imag()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEE1xEv"><code class="docutils literal notranslate"><span class="pre">x()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEE1yEv"><code class="docutils literal notranslate"><span class="pre">y()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e2_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif3SE2I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5285,6 +5351,8 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4I0EN5Eigen3MapIN5manif3SE3I7_ScalarEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">manif::SE3&lt;</span> <span class="pre">_Scalar</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif3SE3I7_ScalarEEXL0EEE3MapEP6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE3I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE3I7_ScalarEEXL0EEE9transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SE3I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif3SE3I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5324,6 +5392,7 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e__2__3_3_01___scalar_01_4_00_010_01_4/#_CPPv4I0EN5Eigen3MapIN5manif6SE_2_3I7_ScalarEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">manif::SE_2_3&lt;</span> <span class="pre">_Scalar</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e__2__3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif6SE_2_3I7_ScalarEEXL0EEE3MapEP6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e__2__3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif6SE_2_3I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e__2__3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif6SE_2_3I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_e__2__3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif6SE_2_3I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5363,6 +5432,7 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_gal3_3_01___scalar_01_4_00_010_01_4/#_CPPv4I0EN5Eigen3MapIN5manif5SGal3I7_ScalarEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">manif::SGal3&lt;</span> <span class="pre">_Scalar</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_gal3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif5SGal3I7_ScalarEEXL0EEE3MapEP6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_gal3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif5SGal3I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_gal3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif5SGal3I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_gal3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif5SGal3I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5402,6 +5472,8 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4I0EN5Eigen3MapIN5manif3SO2I7_ScalarEEXL0EEEE"><code class="docutils literal notranslate"><span class="pre">Eigen::Map&lt;</span> <span class="pre">manif::SO2&lt;</span> <span class="pre">_Scalar</span> <span class="pre">&gt;,</span> <span class="pre">0</span> <span class="pre">&gt;</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif3SO2I7_ScalarEEXL0EEE3MapEP6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SO2I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SO2I7_ScalarEEXL0EEE9transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SO2I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o2_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif3SO2I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -5442,6 +5514,8 @@ artivis/manif</a>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif3SO3I7_ScalarEEXL0EEE3MapEP6Scalar"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif3SO3I7_ScalarEEXL0EEE3MapERR3Map"><code class="docutils literal notranslate"><span class="pre">Map()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SO3I7_ScalarEEXL0EEE6coeffsEv"><code class="docutils literal notranslate"><span class="pre">coeffs()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SO3I7_ScalarEEXL0EEE9transformEv"><code class="docutils literal notranslate"><span class="pre">transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4NK5Eigen3MapIN5manif3SO3I7_ScalarEEXL0EEE8rotationEv"><code class="docutils literal notranslate"><span class="pre">rotation()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../class_eigen_1_1_map_3_01manif_1_1_s_o3_3_01___scalar_01_4_00_010_01_4/#_CPPv4N5Eigen3MapIN5manif3SO3I7_ScalarEEXL0EEE5data_E"><code class="docutils literal notranslate"><span class="pre">data_</span></code></a></li>
 </ul>
 </li>
@@ -6232,10 +6306,7 @@ artivis/manif</a>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../function_tangent__base_8h_1a6be25bf63e4b93bec975e2980dbd5d93/">Template Function manif::operator+(const TangentBase&lt;_Derived&gt;&amp;, const TangentBase&lt;_DerivedOther&gt;&amp;)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1a6be25bf63e4b93bec975e2980dbd5d93/#function-documentation">Function Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../function_tangent__base_8h_1a6be25bf63e4b93bec975e2980dbd5d93/#_CPPv4I00EN5manifplEN11TangentBaseI8_DerivedE7TangentERK11TangentBaseI8_DerivedERK11TangentBaseI13_DerivedOtherE"><code class="docutils literal notranslate"><span class="pre">operator+()</span></code></a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1a6be25bf63e4b93bec975e2980dbd5d93/#function-documentation">Function Documentation</a></li>
 </ul>
 </li>
 </ul>
@@ -6243,10 +6314,7 @@ artivis/manif</a>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../function_tangent__base_8h_1af58761e56a007c26b5e7a5e66a83b9a1/">Template Function manif::operator+(const TangentBase&lt;_Derived&gt;&amp;, const Eigen::MatrixBase&lt;_EigenDerived&gt;&amp;)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1af58761e56a007c26b5e7a5e66a83b9a1/#function-documentation">Function Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../function_tangent__base_8h_1af58761e56a007c26b5e7a5e66a83b9a1/#_CPPv4I00EN5manifplEN11TangentBaseI8_DerivedE7TangentERK11TangentBaseI8_DerivedERKN5Eigen10MatrixBaseI13_EigenDerivedEE"><code class="docutils literal notranslate"><span class="pre">operator+()</span></code></a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1af58761e56a007c26b5e7a5e66a83b9a1/#function-documentation">Function Documentation</a></li>
 </ul>
 </li>
 </ul>
@@ -6254,10 +6322,7 @@ artivis/manif</a>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../function_tangent__base_8h_1aa42ef5cd0fabd1f45a7ad1822f2ebe51/">Template Function manif::operator+(const Eigen::MatrixBase&lt;_EigenDerived&gt;&amp;, const TangentBase&lt;_Derived&gt;&amp;)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1aa42ef5cd0fabd1f45a7ad1822f2ebe51/#function-documentation">Function Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../function_tangent__base_8h_1aa42ef5cd0fabd1f45a7ad1822f2ebe51/#_CPPv4I00EN5manifplEDTpl1vcldt1t6coeffsEERKN5Eigen10MatrixBaseI13_EigenDerivedEERK11TangentBaseI8_DerivedE"><code class="docutils literal notranslate"><span class="pre">operator+()</span></code></a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1aa42ef5cd0fabd1f45a7ad1822f2ebe51/#function-documentation">Function Documentation</a></li>
 </ul>
 </li>
 </ul>
@@ -6265,10 +6330,7 @@ artivis/manif</a>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../function_tangent__base_8h_1a41cc9f49e6797c614613efa2c36a0463/">Template Function manif::operator-(const TangentBase&lt;_Derived&gt;&amp;, const TangentBase&lt;_DerivedOther&gt;&amp;)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1a41cc9f49e6797c614613efa2c36a0463/#function-documentation">Function Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../function_tangent__base_8h_1a41cc9f49e6797c614613efa2c36a0463/#_CPPv4I00EN5manifmiEN11TangentBaseI8_DerivedE7TangentERK11TangentBaseI8_DerivedERK11TangentBaseI13_DerivedOtherE"><code class="docutils literal notranslate"><span class="pre">operator-()</span></code></a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1a41cc9f49e6797c614613efa2c36a0463/#function-documentation">Function Documentation</a></li>
 </ul>
 </li>
 </ul>
@@ -6276,10 +6338,7 @@ artivis/manif</a>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../function_tangent__base_8h_1a1e552c650c72a5479a3da017903b9e6f/">Template Function manif::operator-(const TangentBase&lt;_Derived&gt;&amp;, const Eigen::MatrixBase&lt;_EigenDerived&gt;&amp;)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1a1e552c650c72a5479a3da017903b9e6f/#function-documentation">Function Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../function_tangent__base_8h_1a1e552c650c72a5479a3da017903b9e6f/#_CPPv4I00EN5manifmiEN11TangentBaseI8_DerivedE7TangentERK11TangentBaseI8_DerivedERKN5Eigen10MatrixBaseI13_EigenDerivedEE"><code class="docutils literal notranslate"><span class="pre">operator-()</span></code></a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1a1e552c650c72a5479a3da017903b9e6f/#function-documentation">Function Documentation</a></li>
 </ul>
 </li>
 </ul>
@@ -6287,10 +6346,7 @@ artivis/manif</a>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../function_tangent__base_8h_1ab952d0f1ec392a23cafb8920fd8821ba/">Template Function manif::operator-(const Eigen::MatrixBase&lt;_EigenDerived&gt;&amp;, const TangentBase&lt;_Derived&gt;&amp;)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1ab952d0f1ec392a23cafb8920fd8821ba/#function-documentation">Function Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../function_tangent__base_8h_1ab952d0f1ec392a23cafb8920fd8821ba/#_CPPv4I00EN5manifmiEDTmi1vcldt1t6coeffsEERKN5Eigen10MatrixBaseI13_EigenDerivedEERK11TangentBaseI8_DerivedE"><code class="docutils literal notranslate"><span class="pre">operator-()</span></code></a></li>
-</ul>
-</li>
+<li class="toctree-l2"><a class="reference internal" href="../function_tangent__base_8h_1ab952d0f1ec392a23cafb8920fd8821ba/#function-documentation">Function Documentation</a></li>
 </ul>
 </li>
 </ul>
@@ -6478,8 +6534,8 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../function_eigen_8h_1a2c66dda9b31734a3a83b74329e3cc892/">Template Function manif::skew(const Eigen::MatrixBase&lt;_Derived&gt;&amp;)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../function_eigen_8h_1a2c66dda9b31734a3a83b74329e3cc892/#function-documentation">Function Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../function_eigen_8h_1a19aadc89a091390323d87d4ab32c23d8/">Template Function manif::skew(const Eigen::MatrixBase&lt;_Derived&gt;&amp;)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../function_eigen_8h_1a19aadc89a091390323d87d4ab32c23d8/#function-documentation">Function Documentation</a></li>
 </ul>
 </li>
 </ul>
@@ -6535,6 +6591,225 @@ artivis/manif</a>
 <li class="toctree-l3"><a class="reference internal" href="../functions_8h_1aed5c7b7cdd948a7f72d8a2a3587bbf5d/#_CPPv4I0EN5manif4ZeroE8_Tangentv"><code class="docutils literal notranslate"><span class="pre">Zero()</span></code></a></li>
 </ul>
 </li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="variables">
+<h3>Variables<a class="headerlink" href="#variables" title="Link to this heading">¶</a></h3>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_constants_8h_1a59b36cb1c7fcfa16c60fe6dc13a5b09a/">Template Variable manif::Constants&lt; _Scalar &gt;::eps</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_constants_8h_1a59b36cb1c7fcfa16c60fe6dc13a5b09a/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_constants_8h_1ac0be055004282efef69f6e6eac2ca57a/">Template Variable manif::Constants&lt; _Scalar &gt;::eps_sqrt</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_constants_8h_1ac0be055004282efef69f6e6eac2ca57a/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_constants_8h_1a45814b42033b7e404a300b2f5f838066/">Template Variable manif::Constants&lt; _Scalar &gt;::to_deg</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_constants_8h_1a45814b42033b7e404a300b2f5f838066/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_constants_8h_1a771c100fbbcca5ba584602dbb6663be0/">Template Variable manif::Constants&lt; _Scalar &gt;::to_rad</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_constants_8h_1a771c100fbbcca5ba584602dbb6663be0/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_autodiff_2constants_8h_1ae2250c62a7d235022ca585ff9265fc21/">Template Variable manif::Constants&lt; autodiff::detail::Dual&lt; Scalar, G &gt; &gt;::eps</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_autodiff_2constants_8h_1ae2250c62a7d235022ca585ff9265fc21/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_autodiff_2constants_8h_1abae186987d8a0e6e2ababc7a1d0fdd4d/">Template Variable manif::Constants&lt; autodiff::detail::Real&lt; N, T &gt; &gt;::eps</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_autodiff_2constants_8h_1abae186987d8a0e6e2ababc7a1d0fdd4d/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_ceres_2constants_8h_1aaef77d76a65949eb2b13b181d64fb66e/">Template Variable manif::Constants&lt; ceres::Jet&lt; _Scalar, N &gt; &gt;::eps</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_ceres_2constants_8h_1aaef77d76a65949eb2b13b181d64fb66e/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1a1440b2d4146997babf022bf46698e618/">Template Variable manif::internal::traits&lt; Bundle&lt; _Scalar, _T… &gt; &gt;::Dim</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1a1440b2d4146997babf022bf46698e618/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1a8d2e5392e0a275297a79281557a49290/">Template Variable manif::internal::traits&lt; Bundle&lt; _Scalar, _T… &gt; &gt;::DimIdx</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1a8d2e5392e0a275297a79281557a49290/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1a971c1adbc1b38b2d02ab80ef189c488a/">Template Variable manif::internal::traits&lt; Bundle&lt; _Scalar, _T… &gt; &gt;::DoF</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1a971c1adbc1b38b2d02ab80ef189c488a/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1ae857e154de3d4a23a61f467af03402d6/">Template Variable manif::internal::traits&lt; Bundle&lt; _Scalar, _T… &gt; &gt;::DoFIdx</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1ae857e154de3d4a23a61f467af03402d6/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1aaaef5686515588478fe2958af681834a/">Template Variable manif::internal::traits&lt; Bundle&lt; _Scalar, _T… &gt; &gt;::RepSize</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1aaaef5686515588478fe2958af681834a/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1a9fc7ff3e18248eb9b321f0d1c82e4197/">Template Variable manif::internal::traits&lt; Bundle&lt; _Scalar, _T… &gt; &gt;::RepSizeIdx</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1a9fc7ff3e18248eb9b321f0d1c82e4197/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1aa13849f42e2cb4b7faa5041508883134/">Template Variable manif::internal::traits&lt; Bundle&lt; _Scalar, _T… &gt; &gt;::TraIdx</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_impl_2bundle_2_bundle_8h_1aa13849f42e2cb4b7faa5041508883134/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable__bundle_tangent_8h_1aefa0b2c4c9a34bc90d9131b39804c6b1/">Template Variable manif::internal::traits&lt; BundleTangent&lt; _Scalar, _T… &gt; &gt;::AlgIdx</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable__bundle_tangent_8h_1aefa0b2c4c9a34bc90d9131b39804c6b1/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable__bundle_tangent_8h_1ac131c7da170ddb7a35d6881fa13c9386/">Template Variable manif::internal::traits&lt; BundleTangent&lt; _Scalar, _T… &gt; &gt;::Dim</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable__bundle_tangent_8h_1ac131c7da170ddb7a35d6881fa13c9386/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable__bundle_tangent_8h_1abb45b324a58a604d208209a59c3ed4d1/">Template Variable manif::internal::traits&lt; BundleTangent&lt; _Scalar, _T… &gt; &gt;::DoF</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable__bundle_tangent_8h_1abb45b324a58a604d208209a59c3ed4d1/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable__bundle_tangent_8h_1a679e96f9c32b236c6dc56ad053f796aa/">Template Variable manif::internal::traits&lt; BundleTangent&lt; _Scalar, _T… &gt; &gt;::DoFIdx</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable__bundle_tangent_8h_1a679e96f9c32b236c6dc56ad053f796aa/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable__bundle_tangent_8h_1a3d92aa39e188c8b084da59edcd7cd97e/">Template Variable manif::internal::traits&lt; BundleTangent&lt; _Scalar, _T… &gt; &gt;::RepSize</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable__bundle_tangent_8h_1a3d92aa39e188c8b084da59edcd7cd97e/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable__bundle_tangent_8h_1afe3ecb578a51be0ff766f0b78568a77e/">Template Variable manif::internal::traits&lt; BundleTangent&lt; _Scalar, _T… &gt; &gt;::RepSizeIdx</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable__bundle_tangent_8h_1afe3ecb578a51be0ff766f0b78568a77e/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_lie__group__base_8h_1a790a5f901e4569fe0c6fc561e37b6998/">Template Variable manif::LieGroupBase&lt; _Derived &gt;::_</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_lie__group__base_8h_1a790a5f901e4569fe0c6fc561e37b6998/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_lie__group__base_8h_1a3d40094b4440966e8c3c911716fda499/">Template Variable manif::LieGroupBase&lt; _Derived &gt;::Dim</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_lie__group__base_8h_1a3d40094b4440966e8c3c911716fda499/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_lie__group__base_8h_1a650f24970bf2afb0bd482d1b172b8065/">Template Variable manif::LieGroupBase&lt; _Derived &gt;::DoF</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_lie__group__base_8h_1a650f24970bf2afb0bd482d1b172b8065/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_lie__group__base_8h_1a25c41fa1ab39cd9a9d27a0478ff8d5a6/">Template Variable manif::LieGroupBase&lt; _Derived &gt;::RepSize</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_lie__group__base_8h_1a25c41fa1ab39cd9a9d27a0478ff8d5a6/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_tangent__base_8h_1adee5f362e5d1abab68c2ea8c784236ba/">Template Variable manif::TangentBase&lt; _Derived &gt;::Dim</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_tangent__base_8h_1adee5f362e5d1abab68c2ea8c784236ba/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_tangent__base_8h_1a48363cf0e20b523c2a71411e63232274/">Template Variable manif::TangentBase&lt; _Derived &gt;::DoF</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_tangent__base_8h_1a48363cf0e20b523c2a71411e63232274/#variable-documentation">Variable Documentation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_tangent__base_8h_1a7c06dcedb66d7e1bf01001003a0461f6/">Template Variable manif::TangentBase&lt; _Derived &gt;::RepSize</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../variable_tangent__base_8h_1a7c06dcedb66d7e1bf01001003a0461f6/#variable-documentation">Variable Documentation</a></li>
 </ul>
 </li>
 </ul>
@@ -7196,9 +7471,9 @@ artivis/manif</a>
 <h3>Typedefs<a class="headerlink" href="#typedefs" title="Link to this heading">¶</a></h3>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a4324f19851d969ecec715fb89101309c/">Typedef manif::CeresConstraintSE2</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a4324f19851d969ecec715fb89101309c/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a4324f19851d969ecec715fb89101309c/#_CPPv4N5manif18CeresConstraintSE2E"><code class="docutils literal notranslate"><span class="pre">CeresConstraintSE2</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a745f67f7d3f816ea8b637231c494a80b/">Typedef manif::CeresConstraintSE2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a745f67f7d3f816ea8b637231c494a80b/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a745f67f7d3f816ea8b637231c494a80b/#_CPPv4N5manif18CeresConstraintSE2E"><code class="docutils literal notranslate"><span class="pre">CeresConstraintSE2</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7207,9 +7482,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1af44c5fcb65c0f8df467f43496af82a0d/">Typedef manif::CeresConstraintSE3</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1af44c5fcb65c0f8df467f43496af82a0d/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1af44c5fcb65c0f8df467f43496af82a0d/#_CPPv4N5manif18CeresConstraintSE3E"><code class="docutils literal notranslate"><span class="pre">CeresConstraintSE3</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1adcb7fd113f196885e473fb6a1905c148/">Typedef manif::CeresConstraintSE3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1adcb7fd113f196885e473fb6a1905c148/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1adcb7fd113f196885e473fb6a1905c148/#_CPPv4N5manif18CeresConstraintSE3E"><code class="docutils literal notranslate"><span class="pre">CeresConstraintSE3</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7218,9 +7493,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1ac6ddd9b278529245f92e46842fd29c63/">Typedef manif::CeresConstraintSO2</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1ac6ddd9b278529245f92e46842fd29c63/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1ac6ddd9b278529245f92e46842fd29c63/#_CPPv4N5manif18CeresConstraintSO2E"><code class="docutils literal notranslate"><span class="pre">CeresConstraintSO2</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a1b9f73ab6b55d1a0b117ff46b222a71f/">Typedef manif::CeresConstraintSO2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a1b9f73ab6b55d1a0b117ff46b222a71f/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a1b9f73ab6b55d1a0b117ff46b222a71f/#_CPPv4N5manif18CeresConstraintSO2E"><code class="docutils literal notranslate"><span class="pre">CeresConstraintSO2</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7229,9 +7504,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a3f7b2abd726b9f6eb42bf8f5ef70387a/">Typedef manif::CeresConstraintSO3</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a3f7b2abd726b9f6eb42bf8f5ef70387a/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a3f7b2abd726b9f6eb42bf8f5ef70387a/#_CPPv4N5manif18CeresConstraintSO3E"><code class="docutils literal notranslate"><span class="pre">CeresConstraintSO3</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a8fd8c3265d48759d5e1b9f2527f94a6b/">Typedef manif::CeresConstraintSO3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a8fd8c3265d48759d5e1b9f2527f94a6b/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a8fd8c3265d48759d5e1b9f2527f94a6b/#_CPPv4N5manif18CeresConstraintSO3E"><code class="docutils literal notranslate"><span class="pre">CeresConstraintSO3</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7240,9 +7515,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a9eb35bc1677ec6f0a8b5f64c6b70f8ed/">Typedef manif::CeresManifoldSE2</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a9eb35bc1677ec6f0a8b5f64c6b70f8ed/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a9eb35bc1677ec6f0a8b5f64c6b70f8ed/#_CPPv4N5manif16CeresManifoldSE2E"><code class="docutils literal notranslate"><span class="pre">CeresManifoldSE2</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a849c793d2ca4d7c4dc4d537f332238cf/">Typedef manif::CeresManifoldSE2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a849c793d2ca4d7c4dc4d537f332238cf/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a849c793d2ca4d7c4dc4d537f332238cf/#_CPPv4N5manif16CeresManifoldSE2E"><code class="docutils literal notranslate"><span class="pre">CeresManifoldSE2</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7251,9 +7526,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1ae29659c12acd4ebd3c6d291784ed49d2/">Typedef manif::CeresManifoldSE3</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1ae29659c12acd4ebd3c6d291784ed49d2/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1ae29659c12acd4ebd3c6d291784ed49d2/#_CPPv4N5manif16CeresManifoldSE3E"><code class="docutils literal notranslate"><span class="pre">CeresManifoldSE3</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1ad64be1112fc50fe9dff5ed37b8aa0cb1/">Typedef manif::CeresManifoldSE3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1ad64be1112fc50fe9dff5ed37b8aa0cb1/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1ad64be1112fc50fe9dff5ed37b8aa0cb1/#_CPPv4N5manif16CeresManifoldSE3E"><code class="docutils literal notranslate"><span class="pre">CeresManifoldSE3</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7262,9 +7537,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1aa723a1d097a234f47ae3e56ea88f28c8/">Typedef manif::CeresManifoldSO2</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1aa723a1d097a234f47ae3e56ea88f28c8/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1aa723a1d097a234f47ae3e56ea88f28c8/#_CPPv4N5manif16CeresManifoldSO2E"><code class="docutils literal notranslate"><span class="pre">CeresManifoldSO2</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a1b69760825e4cc19e71b1c2ddd68a48e/">Typedef manif::CeresManifoldSO2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a1b69760825e4cc19e71b1c2ddd68a48e/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a1b69760825e4cc19e71b1c2ddd68a48e/#_CPPv4N5manif16CeresManifoldSO2E"><code class="docutils literal notranslate"><span class="pre">CeresManifoldSO2</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7273,9 +7548,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1ab42ada164698e1cd8115c90f34e7fc8c/">Typedef manif::CeresManifoldSO3</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1ab42ada164698e1cd8115c90f34e7fc8c/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1ab42ada164698e1cd8115c90f34e7fc8c/#_CPPv4N5manif16CeresManifoldSO3E"><code class="docutils literal notranslate"><span class="pre">CeresManifoldSO3</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a9cd8841cae3722afafcbe29f69fde5e7/">Typedef manif::CeresManifoldSO3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a9cd8841cae3722afafcbe29f69fde5e7/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a9cd8841cae3722afafcbe29f69fde5e7/#_CPPv4N5manif16CeresManifoldSO3E"><code class="docutils literal notranslate"><span class="pre">CeresManifoldSO3</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7284,9 +7559,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a2570a7c7229594e3814b302ac334f111/">Typedef manif::CeresObjectiveSE2</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a2570a7c7229594e3814b302ac334f111/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a2570a7c7229594e3814b302ac334f111/#_CPPv4N5manif17CeresObjectiveSE2E"><code class="docutils literal notranslate"><span class="pre">CeresObjectiveSE2</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a789229171931ed432cef430771c4d47e/">Typedef manif::CeresObjectiveSE2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a789229171931ed432cef430771c4d47e/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a789229171931ed432cef430771c4d47e/#_CPPv4N5manif17CeresObjectiveSE2E"><code class="docutils literal notranslate"><span class="pre">CeresObjectiveSE2</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7295,9 +7570,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a40da5c261df2138cd2f6df516ce22120/">Typedef manif::CeresObjectiveSE3</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a40da5c261df2138cd2f6df516ce22120/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a40da5c261df2138cd2f6df516ce22120/#_CPPv4N5manif17CeresObjectiveSE3E"><code class="docutils literal notranslate"><span class="pre">CeresObjectiveSE3</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a7376ad45db57a15512297d336679f932/">Typedef manif::CeresObjectiveSE3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a7376ad45db57a15512297d336679f932/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a7376ad45db57a15512297d336679f932/#_CPPv4N5manif17CeresObjectiveSE3E"><code class="docutils literal notranslate"><span class="pre">CeresObjectiveSE3</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7306,9 +7581,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1ad20159821fd04530436a69c8c3cd3423/">Typedef manif::CeresObjectiveSO2</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1ad20159821fd04530436a69c8c3cd3423/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1ad20159821fd04530436a69c8c3cd3423/#_CPPv4N5manif17CeresObjectiveSO2E"><code class="docutils literal notranslate"><span class="pre">CeresObjectiveSO2</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1a8c41a136c51f3ecc36afa67589dd4789/">Typedef manif::CeresObjectiveSO2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1a8c41a136c51f3ecc36afa67589dd4789/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1a8c41a136c51f3ecc36afa67589dd4789/#_CPPv4N5manif17CeresObjectiveSO2E"><code class="docutils literal notranslate"><span class="pre">CeresObjectiveSO2</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7317,9 +7592,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1acaa0b20d837b7c4e512e043936f987dc/">Typedef manif::CeresObjectiveSO3</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1acaa0b20d837b7c4e512e043936f987dc/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1acaa0b20d837b7c4e512e043936f987dc/#_CPPv4N5manif17CeresObjectiveSO3E"><code class="docutils literal notranslate"><span class="pre">CeresObjectiveSO3</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_ceres_8h_1af54679dbfdafeda82763f9c1b1ecec94/">Typedef manif::CeresObjectiveSO3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_ceres_8h_1af54679dbfdafeda82763f9c1b1ecec94/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_ceres_8h_1af54679dbfdafeda82763f9c1b1ecec94/#_CPPv4N5manif17CeresObjectiveSO3E"><code class="docutils literal notranslate"><span class="pre">CeresObjectiveSO3</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7328,9 +7603,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_autodiff_8h_1a366b4f6f478fb1c6f04a792d5159fe38/">Typedef manif::internal::dual0thf</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_autodiff_8h_1a366b4f6f478fb1c6f04a792d5159fe38/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_autodiff_8h_1a366b4f6f478fb1c6f04a792d5159fe38/#_CPPv4N5manif8internal8dual0thfE"><code class="docutils literal notranslate"><span class="pre">dual0thf</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_autodiff_8h_1a0a2899360b33fb3f5b983fb6c9b23166/">Typedef manif::internal::dual0thf</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_autodiff_8h_1a0a2899360b33fb3f5b983fb6c9b23166/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_autodiff_8h_1a0a2899360b33fb3f5b983fb6c9b23166/#_CPPv4N5manif8internal8dual0thfE"><code class="docutils literal notranslate"><span class="pre">dual0thf</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7339,9 +7614,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_autodiff_8h_1a31620a03943f646a4e87cd30b8b3c41a/">Typedef manif::internal::dual1stf</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_autodiff_8h_1a31620a03943f646a4e87cd30b8b3c41a/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_autodiff_8h_1a31620a03943f646a4e87cd30b8b3c41a/#_CPPv4N5manif8internal8dual1stfE"><code class="docutils literal notranslate"><span class="pre">dual1stf</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_autodiff_8h_1a26c2c126d4f7af098e02025aff1de98d/">Typedef manif::internal::dual1stf</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_autodiff_8h_1a26c2c126d4f7af098e02025aff1de98d/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_autodiff_8h_1a26c2c126d4f7af098e02025aff1de98d/#_CPPv4N5manif8internal8dual1stfE"><code class="docutils literal notranslate"><span class="pre">dual1stf</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7350,9 +7625,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_autodiff_8h_1a9734ac1add5265fe5eca2e422f049585/">Typedef manif::internal::dual2ndf</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_autodiff_8h_1a9734ac1add5265fe5eca2e422f049585/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_autodiff_8h_1a9734ac1add5265fe5eca2e422f049585/#_CPPv4N5manif8internal8dual2ndfE"><code class="docutils literal notranslate"><span class="pre">dual2ndf</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_autodiff_8h_1aa7da6ef2796e42252b2517749f01b584/">Typedef manif::internal::dual2ndf</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_autodiff_8h_1aa7da6ef2796e42252b2517749f01b584/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_autodiff_8h_1aa7da6ef2796e42252b2517749f01b584/#_CPPv4N5manif8internal8dual2ndfE"><code class="docutils literal notranslate"><span class="pre">dual2ndf</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7361,9 +7636,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_autodiff_8h_1afcc77dee9ea8c11641d83f35194531a0/">Typedef manif::internal::dual3rdf</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_autodiff_8h_1afcc77dee9ea8c11641d83f35194531a0/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_autodiff_8h_1afcc77dee9ea8c11641d83f35194531a0/#_CPPv4N5manif8internal8dual3rdfE"><code class="docutils literal notranslate"><span class="pre">dual3rdf</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_autodiff_8h_1ae1f875b7b1ddd1209028d6ce7601cc1c/">Typedef manif::internal::dual3rdf</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_autodiff_8h_1ae1f875b7b1ddd1209028d6ce7601cc1c/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_autodiff_8h_1ae1f875b7b1ddd1209028d6ce7601cc1c/#_CPPv4N5manif8internal8dual3rdfE"><code class="docutils literal notranslate"><span class="pre">dual3rdf</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7372,9 +7647,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_autodiff_8h_1a168ece9e614bfa0fb605439eb3c756fc/">Typedef manif::internal::dual4thf</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_autodiff_8h_1a168ece9e614bfa0fb605439eb3c756fc/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_autodiff_8h_1a168ece9e614bfa0fb605439eb3c756fc/#_CPPv4N5manif8internal8dual4thfE"><code class="docutils literal notranslate"><span class="pre">dual4thf</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_autodiff_8h_1ae2008bc4794236b9efba638ae253c7e9/">Typedef manif::internal::dual4thf</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_autodiff_8h_1ae2008bc4794236b9efba638ae253c7e9/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_autodiff_8h_1ae2008bc4794236b9efba638ae253c7e9/#_CPPv4N5manif8internal8dual4thfE"><code class="docutils literal notranslate"><span class="pre">dual4thf</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7383,9 +7658,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_traits_8h_1a0033e0e0177d2c7e6fdf47ec0f19f8c4/">Typedef manif::internal::make_intseq_t</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_traits_8h_1a0033e0e0177d2c7e6fdf47ec0f19f8c4/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_traits_8h_1a0033e0e0177d2c7e6fdf47ec0f19f8c4/#_CPPv4I_NSt6size_tEEN5manif8internal13make_intseq_tE"><code class="docutils literal notranslate"><span class="pre">make_intseq_t</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_traits_8h_1ad3035602895ab1aae360f1e626f2ec93/">Typedef manif::internal::make_intseq_t</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_traits_8h_1ad3035602895ab1aae360f1e626f2ec93/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_traits_8h_1ad3035602895ab1aae360f1e626f2ec93/#_CPPv4I_NSt6size_tEEN5manif8internal13make_intseq_tE"><code class="docutils literal notranslate"><span class="pre">make_intseq_t</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7394,9 +7669,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a4d2798597b7458980f04818b58ce29b8/">Typedef manif::R1</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a4d2798597b7458980f04818b58ce29b8/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a4d2798597b7458980f04818b58ce29b8/#_CPPv4I0EN5manif2R1E"><code class="docutils literal notranslate"><span class="pre">R1</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a3b92fe6a1832aee5e7125574ad2efcd7/">Typedef manif::R1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a3b92fe6a1832aee5e7125574ad2efcd7/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a3b92fe6a1832aee5e7125574ad2efcd7/#_CPPv4I0EN5manif2R1E"><code class="docutils literal notranslate"><span class="pre">R1</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7405,9 +7680,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1af9871e10feaf4dae441549e5f418eceb/">Typedef manif::R1Tangent</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1af9871e10feaf4dae441549e5f418eceb/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1af9871e10feaf4dae441549e5f418eceb/#_CPPv4I0EN5manif9R1TangentE"><code class="docutils literal notranslate"><span class="pre">R1Tangent</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1ab9135142b52fcb289cfc1f2ebe0fe145/">Typedef manif::R1Tangent</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1ab9135142b52fcb289cfc1f2ebe0fe145/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1ab9135142b52fcb289cfc1f2ebe0fe145/#_CPPv4I0EN5manif9R1TangentE"><code class="docutils literal notranslate"><span class="pre">R1Tangent</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7416,9 +7691,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a477fdb281fd6b72f55dd2b63012a7054/">Typedef manif::R2</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a477fdb281fd6b72f55dd2b63012a7054/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a477fdb281fd6b72f55dd2b63012a7054/#_CPPv4I0EN5manif2R2E"><code class="docutils literal notranslate"><span class="pre">R2</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a9579294e41d5f66a81b2143a1a495b5f/">Typedef manif::R2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a9579294e41d5f66a81b2143a1a495b5f/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a9579294e41d5f66a81b2143a1a495b5f/#_CPPv4I0EN5manif2R2E"><code class="docutils literal notranslate"><span class="pre">R2</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7427,9 +7702,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1abca13aca626f9073b402246eee5c3408/">Typedef manif::R2Tangent</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1abca13aca626f9073b402246eee5c3408/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1abca13aca626f9073b402246eee5c3408/#_CPPv4I0EN5manif9R2TangentE"><code class="docutils literal notranslate"><span class="pre">R2Tangent</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1adf741dd9b5cf3c1b41fe20d6b167f5aa/">Typedef manif::R2Tangent</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1adf741dd9b5cf3c1b41fe20d6b167f5aa/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1adf741dd9b5cf3c1b41fe20d6b167f5aa/#_CPPv4I0EN5manif9R2TangentE"><code class="docutils literal notranslate"><span class="pre">R2Tangent</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7438,9 +7713,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a6dffbe7afe32b8136b0572869c6b601c/">Typedef manif::R3</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a6dffbe7afe32b8136b0572869c6b601c/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a6dffbe7afe32b8136b0572869c6b601c/#_CPPv4I0EN5manif2R3E"><code class="docutils literal notranslate"><span class="pre">R3</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1abae9a27f1ad0b8b4fe90db3e9c9e260f/">Typedef manif::R3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1abae9a27f1ad0b8b4fe90db3e9c9e260f/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1abae9a27f1ad0b8b4fe90db3e9c9e260f/#_CPPv4I0EN5manif2R3E"><code class="docutils literal notranslate"><span class="pre">R3</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7449,9 +7724,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1abc1aca110d483a28ab4ffd7c598eacc8/">Typedef manif::R3Tangent</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1abc1aca110d483a28ab4ffd7c598eacc8/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1abc1aca110d483a28ab4ffd7c598eacc8/#_CPPv4I0EN5manif9R3TangentE"><code class="docutils literal notranslate"><span class="pre">R3Tangent</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1a544989f26f9ae3c4e0204c7c6b1aa0bf/">Typedef manif::R3Tangent</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1a544989f26f9ae3c4e0204c7c6b1aa0bf/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1a544989f26f9ae3c4e0204c7c6b1aa0bf/#_CPPv4I0EN5manif9R3TangentE"><code class="docutils literal notranslate"><span class="pre">R3Tangent</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7460,9 +7735,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1abc04f58b3bfe90ce7efa222ed0b7937b/">Typedef manif::R4</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1abc04f58b3bfe90ce7efa222ed0b7937b/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1abc04f58b3bfe90ce7efa222ed0b7937b/#_CPPv4I0EN5manif2R4E"><code class="docutils literal notranslate"><span class="pre">R4</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a7c6cca6512ebd72872182aaf078d1d8b/">Typedef manif::R4</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a7c6cca6512ebd72872182aaf078d1d8b/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a7c6cca6512ebd72872182aaf078d1d8b/#_CPPv4I0EN5manif2R4E"><code class="docutils literal notranslate"><span class="pre">R4</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7471,9 +7746,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1a6ee0f3d326f4436023f93a82e6ec7a6d/">Typedef manif::R4Tangent</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1a6ee0f3d326f4436023f93a82e6ec7a6d/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1a6ee0f3d326f4436023f93a82e6ec7a6d/#_CPPv4I0EN5manif9R4TangentE"><code class="docutils literal notranslate"><span class="pre">R4Tangent</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1adacdf2ce461ead4aadf8e6a0d5327e99/">Typedef manif::R4Tangent</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1adacdf2ce461ead4aadf8e6a0d5327e99/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1adacdf2ce461ead4aadf8e6a0d5327e99/#_CPPv4I0EN5manif9R4TangentE"><code class="docutils literal notranslate"><span class="pre">R4Tangent</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7482,9 +7757,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a946b27b1124dc1f4656ff68b84545d37/">Typedef manif::R5</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a946b27b1124dc1f4656ff68b84545d37/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a946b27b1124dc1f4656ff68b84545d37/#_CPPv4I0EN5manif2R5E"><code class="docutils literal notranslate"><span class="pre">R5</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a155789bfaf424d4c714920097f8efede/">Typedef manif::R5</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a155789bfaf424d4c714920097f8efede/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a155789bfaf424d4c714920097f8efede/#_CPPv4I0EN5manif2R5E"><code class="docutils literal notranslate"><span class="pre">R5</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7493,9 +7768,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1a34a791334f3112a4507a4a83487c2209/">Typedef manif::R5Tangent</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1a34a791334f3112a4507a4a83487c2209/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1a34a791334f3112a4507a4a83487c2209/#_CPPv4I0EN5manif9R5TangentE"><code class="docutils literal notranslate"><span class="pre">R5Tangent</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1a6e74d90492b40e703a7190651e7a8101/">Typedef manif::R5Tangent</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1a6e74d90492b40e703a7190651e7a8101/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1a6e74d90492b40e703a7190651e7a8101/#_CPPv4I0EN5manif9R5TangentE"><code class="docutils literal notranslate"><span class="pre">R5Tangent</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7504,9 +7779,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a263f21fc8c1aa6cbd50ac314ec2e657f/">Typedef manif::R6</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a263f21fc8c1aa6cbd50ac314ec2e657f/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a263f21fc8c1aa6cbd50ac314ec2e657f/#_CPPv4I0EN5manif2R6E"><code class="docutils literal notranslate"><span class="pre">R6</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a00e97f69826b3c1bc68c692e333ca042/">Typedef manif::R6</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a00e97f69826b3c1bc68c692e333ca042/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a00e97f69826b3c1bc68c692e333ca042/#_CPPv4I0EN5manif2R6E"><code class="docutils literal notranslate"><span class="pre">R6</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7515,9 +7790,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1a55992733f37ddb2141de2d27c60f23b8/">Typedef manif::R6Tangent</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1a55992733f37ddb2141de2d27c60f23b8/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1a55992733f37ddb2141de2d27c60f23b8/#_CPPv4I0EN5manif9R6TangentE"><code class="docutils literal notranslate"><span class="pre">R6Tangent</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1ad9937647d23866ae786dc19aee6e147f/">Typedef manif::R6Tangent</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1ad9937647d23866ae786dc19aee6e147f/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1ad9937647d23866ae786dc19aee6e147f/#_CPPv4I0EN5manif9R6TangentE"><code class="docutils literal notranslate"><span class="pre">R6Tangent</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7526,9 +7801,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a08ac29332a6512078aa5fda2a7a8df67/">Typedef manif::R7</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a08ac29332a6512078aa5fda2a7a8df67/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a08ac29332a6512078aa5fda2a7a8df67/#_CPPv4I0EN5manif2R7E"><code class="docutils literal notranslate"><span class="pre">R7</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a68a1673e3d70e6cf457c4e6df88d1ebc/">Typedef manif::R7</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a68a1673e3d70e6cf457c4e6df88d1ebc/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a68a1673e3d70e6cf457c4e6df88d1ebc/#_CPPv4I0EN5manif2R7E"><code class="docutils literal notranslate"><span class="pre">R7</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7537,9 +7812,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1a8e52f0a72f3886c655c2e2aa00d09024/">Typedef manif::R7Tangent</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1a8e52f0a72f3886c655c2e2aa00d09024/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1a8e52f0a72f3886c655c2e2aa00d09024/#_CPPv4I0EN5manif9R7TangentE"><code class="docutils literal notranslate"><span class="pre">R7Tangent</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1aba6fc799f06c039d3407d1b11f2bb66c/">Typedef manif::R7Tangent</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1aba6fc799f06c039d3407d1b11f2bb66c/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1aba6fc799f06c039d3407d1b11f2bb66c/#_CPPv4I0EN5manif9R7TangentE"><code class="docutils literal notranslate"><span class="pre">R7Tangent</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7548,9 +7823,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1aa3dbb8b0e1735d0abf72e8281c805193/">Typedef manif::R8</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1aa3dbb8b0e1735d0abf72e8281c805193/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1aa3dbb8b0e1735d0abf72e8281c805193/#_CPPv4I0EN5manif2R8E"><code class="docutils literal notranslate"><span class="pre">R8</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1aca2321045b3382b8ef4a94d42d00fb30/">Typedef manif::R8</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1aca2321045b3382b8ef4a94d42d00fb30/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1aca2321045b3382b8ef4a94d42d00fb30/#_CPPv4I0EN5manif2R8E"><code class="docutils literal notranslate"><span class="pre">R8</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7559,9 +7834,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1ab00a8303f4fbf1d74463daee9065ec4b/">Typedef manif::R8Tangent</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1ab00a8303f4fbf1d74463daee9065ec4b/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1ab00a8303f4fbf1d74463daee9065ec4b/#_CPPv4I0EN5manif9R8TangentE"><code class="docutils literal notranslate"><span class="pre">R8Tangent</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1acb3626bbdb1a9124271dbbbc2e711434/">Typedef manif::R8Tangent</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1acb3626bbdb1a9124271dbbbc2e711434/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1acb3626bbdb1a9124271dbbbc2e711434/#_CPPv4I0EN5manif9R8TangentE"><code class="docutils literal notranslate"><span class="pre">R8Tangent</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7570,9 +7845,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a9a4af6400706ef5322b3a1d4ac6ee196/">Typedef manif::R9</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a9a4af6400706ef5322b3a1d4ac6ee196/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a9a4af6400706ef5322b3a1d4ac6ee196/#_CPPv4I0EN5manif2R9E"><code class="docutils literal notranslate"><span class="pre">R9</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a95284992d3190a7606e572b64b13bb05/">Typedef manif::R9</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a95284992d3190a7606e572b64b13bb05/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_impl_2rn_2_rn_8h_1a95284992d3190a7606e572b64b13bb05/#_CPPv4I0EN5manif2R9E"><code class="docutils literal notranslate"><span class="pre">R9</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7581,9 +7856,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1ae21187f91283001ad81f934f4500c887/">Typedef manif::R9Tangent</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1ae21187f91283001ad81f934f4500c887/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1ae21187f91283001ad81f934f4500c887/#_CPPv4I0EN5manif9R9TangentE"><code class="docutils literal notranslate"><span class="pre">R9Tangent</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef__rn_tangent_8h_1a02d02913b908dff47a6f3ead54330baa/">Typedef manif::R9Tangent</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef__rn_tangent_8h_1a02d02913b908dff47a6f3ead54330baa/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef__rn_tangent_8h_1a02d02913b908dff47a6f3ead54330baa/#_CPPv4I0EN5manif9R9TangentE"><code class="docutils literal notranslate"><span class="pre">R9Tangent</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7592,9 +7867,9 @@ artivis/manif</a>
 </div>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../typedef_eigen_8h_1a081919d2085b3ee3fb49035ca3ea425c/">Typedef manif::SquareMatrix</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../typedef_eigen_8h_1a081919d2085b3ee3fb49035ca3ea425c/#typedef-documentation">Typedef Documentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../typedef_eigen_8h_1a081919d2085b3ee3fb49035ca3ea425c/#_CPPv4I0_iEN5manif12SquareMatrixE"><code class="docutils literal notranslate"><span class="pre">SquareMatrix</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../typedef_eigen_8h_1a981989cacd660fdcc1bc485244bfe76c/">Typedef manif::SquareMatrix</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../typedef_eigen_8h_1a981989cacd660fdcc1bc485244bfe76c/#typedef-documentation">Typedef Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../typedef_eigen_8h_1a981989cacd660fdcc1bc485244bfe76c/#_CPPv4I0_iEN5manif12SquareMatrixE"><code class="docutils literal notranslate"><span class="pre">SquareMatrix</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -7620,10 +7895,8 @@ artivis/manif</a>
 <div class="bottom-of-page">
   <div class="left-details">
     <div class="copyright">
-        Copyright &#169; 2025 MIT license, artivis
-    </div>
-
-    <div class="last-updated">
+        &copy; 2026 MIT license, artivis 
+    </div><div class="last-updated">
       Last updated on Mar 26, 2025</div>
   </div>
   <div>
@@ -7661,6 +7934,9 @@ artivis/manif</a>
 <li><a class="reference internal" href="#functions">Functions</a><ul>
 </ul>
 </li>
+<li><a class="reference internal" href="#variables">Variables</a><ul>
+</ul>
+</li>
 <li><a class="reference internal" href="#defines">Defines</a><ul>
 </ul>
 </li>
@@ -7684,17 +7960,18 @@ artivis/manif</a>
 </div><script src="../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
     <script src="../../_static/documentation_options.js?v=a5603611"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/contributors.js"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=45188005"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../_static/header-nav.js?v=e117ad08"></script>
     
 <script>
   const github_url = "https://github.com/artivis/manif";
+  const feedback_link = "";
 </script>
 </body>
 </html>

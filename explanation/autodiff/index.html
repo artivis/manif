@@ -12,23 +12,23 @@
 <meta property="og:image:alt" content="manif" />
 <meta name="description" content="The manif package differentiates Jacobians with respect to a local perturbation on the tangent space. These Jacobians, map tangent spaces as described in the paper. However, many non-linear solvers..." />
 
-    <meta property="article:modified_time" content="2025-03-26T20:37:59+00:00" /><link rel="index" title="Index" href="../../genindex/"><link rel="search" title="Search" href="../../search/"><link rel="next" title="Papers &amp; courses" href="../publication/"><link rel="prev" title="Tangent spaces" href="../tangent/">
+    <meta property="article:modified_time" content="2026-12-28T23:39:52+00:00" /><link rel="index" title="Index" href="../../genindex/"><link rel="search" title="Search" href="../../search/"><link rel="next" title="Papers &amp; courses" href="../publication/"><link rel="prev" title="Tangent spaces" href="../tangent/">
 
-    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>On auto-differentiation - manif documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/youtube.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/related-links.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/terminal-output.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/contributors.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e189117a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=022106c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/header.css?v=a8078839" />
     <link rel="stylesheet" type="text/css" href="../../_static/github_issue_links.css?v=3d761185" />
-    <link rel="stylesheet" type="text/css" href="../../_static/furo_colors.css?v=825fec6f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/furo_colors.css?v=4cd1adcf" />
     
 </head>
   <body>
@@ -237,7 +237,9 @@ artivis/manif</a>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../howto/">How-to</a><input aria-label="Toggle navigation of How-to" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../howto/ceres/">Use with Ceres</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../howto/tmpl-code/">Write generic code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/workshop/">Use the Workshop Environment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../howto/documentation/">Build the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../howto/release/">Issue a new release</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/">References</a><input aria-label="Toggle navigation of References" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -298,12 +300,12 @@ artivis/manif</a>
 <strong>local perturbation on the tangent space</strong>.
 These Jacobians, map tangent spaces as described in <a class="reference external" href="http://arxiv.org/abs/1812.01537">the paper</a>.</p>
 <p>However, many non-linear solvers
-(e.g. <a class="reference external" href="http://ceres-solver.org/">Ceres</a>) expect functions to be differentiated with respect to the underlying
+(e.g. <a class="reference external" href="https://ceres-solver.github.io/ceres-solver/">Ceres</a>) expect functions to be differentiated with respect to the underlying
 representation vector of the group element
 (e.g. with respect to quaternion vector for <code class="docutils literal notranslate"><span class="pre">SO3</span></code>).</p>
 <p>For this reason,
 <strong>manif</strong> is compliant with the auto-differentiation libraries
-<a class="reference external" href="http://ceres-solver.org/automatic_derivatives.html#dual-numbers-jets"><code class="docutils literal notranslate"><span class="pre">ceres::Jet</span></code></a>, <a class="reference external" href="https://autodiff.github.io/"><code class="docutils literal notranslate"><span class="pre">autodiff::Dual</span></code></a> &amp; <a class="reference external" href="https://autodiff.github.io/"><code class="docutils literal notranslate"><span class="pre">autodiff::Real</span></code></a>.</p>
+<a class="reference external" href="https://ceres-solver.github.io/ceres-solver/automatic_derivatives.html#dual-numbers-jets"><code class="docutils literal notranslate"><span class="pre">ceres::Jet</span></code></a>, <a class="reference external" href="https://autodiff.github.io/"><code class="docutils literal notranslate"><span class="pre">autodiff::Dual</span></code></a> &amp; <a class="reference external" href="https://autodiff.github.io/"><code class="docutils literal notranslate"><span class="pre">autodiff::Real</span></code></a>.</p>
 <p>For reference,
 <strong>manif</strong> implements rotations in the following way:</p>
 <ul class="simple">
@@ -353,9 +355,7 @@ one is interested in expressing the Taylor series of the error function,
 <p>Therefore we have to compute</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[
-{\bf J}_{\boldsymbol\omega}^{\bf e}=\frac{\delta{\bf e}}{\delta{\bf\mathcal{X}}}=\frac{\delta f({\bf\mathcal{X}})}{\delta{\bf\mathcal{X}}}=\lim_{\boldsymbol\omega\to\bf0}\frac{f({\bf\mathcal{X}}\oplus\boldsymbol\omega)\ominus f({\bf\mathcal{X}})}{\boldsymbol\omega}, (1)
-\]</div>
+\[{\bf J}_{\boldsymbol\omega}^{\bf e}=\frac{\delta{\bf e}}{\delta{\bf\mathcal{X}}}=\frac{\delta f({\bf\mathcal{X}})}{\delta{\bf\mathcal{X}}}=\lim_{\boldsymbol\omega\to\bf0}\frac{f({\bf\mathcal{X}}\oplus\boldsymbol\omega)\ominus f({\bf\mathcal{X}})}{\boldsymbol\omega}, (1)\]</div>
 </div>
 <p>the <strong>Jacobian of</strong> <span class="math notranslate nohighlight">\(f({\bf\mathcal{X}})\)</span> <strong>with respect to a perturbation on the tangent space</strong>,
 so that the state update happens on the manifold tangent space.</p>
@@ -380,9 +380,7 @@ and <code class="docutils literal notranslate"><span class="pre">measurement</sp
 <p>It produces Jacobians of the form,</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[
-{\bf J}_{{\bf\mathcal{X}}\oplus\boldsymbol\omega}^{\bf e}=\frac{\delta{\bf e}}{\delta({\bf\mathcal{X}}\oplus\omega)}=\lim_{\bf h\to0}\frac{ f({\bf\mathcal{X}}+\mathbf h)-f({\bf\mathcal{X}})}{\mathbf h}, (2)
-\]</div>
+\[{\bf J}_{{\bf\mathcal{X}}\oplus\boldsymbol\omega}^{\bf e}=\frac{\delta{\bf e}}{\delta({\bf\mathcal{X}}\oplus\omega)}=\lim_{\bf h\to0}\frac{ f({\bf\mathcal{X}}+\mathbf h)-f({\bf\mathcal{X}})}{\mathbf h}, (2)\]</div>
 </div>
 <p>We thus then need to compute the Jacobian that will map to the tangent space -
 often called local-parameterization.
@@ -395,23 +393,19 @@ A convenience function is provided in <strong>manif</strong> to do so as follow:
 Jacobian evaluated for <span class="math notranslate nohighlight">\(\boldsymbol\omega=\bf0\)</span> thus providing the Jacobian,</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[
-{\bf J}_{\boldsymbol\omega}^{{\bf\mathcal{X}}\oplus\boldsymbol\omega}=\frac{\delta({\bf\mathcal{X}}\oplus\boldsymbol\omega)}{\delta\boldsymbol\omega}=\lim_{\delta\boldsymbol\omega\to\bf0}\frac{{\bf\mathcal{X}}\oplus(\boldsymbol\omega+\delta\boldsymbol\omega)-{\bf\mathcal{X}}\oplus\boldsymbol\omega}{\delta\boldsymbol\omega}=\lim_{\delta\boldsymbol\omega\to\bf0}\frac{{\bf\mathcal{X}}\oplus\delta\boldsymbol\omega-{\bf\mathcal{X}}}{\delta\boldsymbol\omega}, (3)
-\]</div>
+\[{\bf J}_{\boldsymbol\omega}^{{\bf\mathcal{X}}\oplus\boldsymbol\omega}=\frac{\delta({\bf\mathcal{X}}\oplus\boldsymbol\omega)}{\delta\boldsymbol\omega}=\lim_{\delta\boldsymbol\omega\to\bf0}\frac{{\bf\mathcal{X}}\oplus(\boldsymbol\omega+\delta\boldsymbol\omega)-{\bf\mathcal{X}}\oplus\boldsymbol\omega}{\delta\boldsymbol\omega}=\lim_{\delta\boldsymbol\omega\to\bf0}\frac{{\bf\mathcal{X}}\oplus\delta\boldsymbol\omega-{\bf\mathcal{X}}}{\delta\boldsymbol\omega}, (3)\]</div>
 </div>
 <p>Once both the cost function and local-parameterization’s Jacobians are evaluated,
 they can be compose as,</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[
-{\bf J}_{\boldsymbol\omega}^{\bf e}={\bf J}_{{\bf\mathcal{X}}\oplus\boldsymbol\omega}^{\bf e}\times{\bf J}_{\boldsymbol\omega}^{{\bf\mathcal{X}}\oplus\boldsymbol\omega}, (4)
-\]</div>
+\[{\bf J}_{\boldsymbol\omega}^{\bf e}={\bf J}_{{\bf\mathcal{X}}\oplus\boldsymbol\omega}^{\bf e}\times{\bf J}_{\boldsymbol\omega}^{{\bf\mathcal{X}}\oplus\boldsymbol\omega}, (4)\]</div>
 </div>
 <p>Voila.</p>
 <p>The intermediate Jacobians <code class="docutils literal notranslate"><span class="pre">(2-3)</span></code> that some solver requires are <strong>not</strong> available in <strong>manif</strong>
 since the library provides directly the final Jacobian <code class="docutils literal notranslate"><span class="pre">(1)</span></code>.</p>
 <p>However, <strong>manif</strong> is compliant with the auto-differentiation libraries
-<a class="reference external" href="http://ceres-solver.org/automatic_derivatives.html#dual-numbers-jets"><code class="docutils literal notranslate"><span class="pre">ceres::Jet</span></code></a>, <a class="reference external" href="https://autodiff.github.io/"><code class="docutils literal notranslate"><span class="pre">autodiff::Dual</span></code></a> &amp; <a class="reference external" href="https://autodiff.github.io/"><code class="docutils literal notranslate"><span class="pre">autodiff::Real</span></code></a> to compute <code class="docutils literal notranslate"><span class="pre">(2-3)</span></code>.</p>
+<a class="reference external" href="https://ceres-solver.github.io/ceres-solver/automatic_derivatives.html#dual-numbers-jets"><code class="docutils literal notranslate"><span class="pre">ceres::Jet</span></code></a>, <a class="reference external" href="https://autodiff.github.io/"><code class="docutils literal notranslate"><span class="pre">autodiff::Dual</span></code></a> &amp; <a class="reference external" href="https://autodiff.github.io/"><code class="docutils literal notranslate"><span class="pre">autodiff::Real</span></code></a> to compute <code class="docutils literal notranslate"><span class="pre">(2-3)</span></code>.</p>
 </section>
 </section>
 
@@ -432,11 +426,9 @@ since the library provides directly the final Jacobian <code class="docutils lit
 <div class="bottom-of-page">
   <div class="left-details">
     <div class="copyright">
-        Copyright &#169; 2025 MIT license, artivis
-    </div>
-
-    <div class="last-updated">
-      Last updated on Mar 26, 2025</div>
+        &copy; 2026 MIT license, artivis 
+    </div><div class="last-updated">
+      Last updated on Dec 28, 2026</div>
   </div>
   <div>
    
@@ -476,19 +468,20 @@ since the library provides directly the final Jacobian <code class="docutils lit
 </div><script src="../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
     <script src="../../_static/documentation_options.js?v=a5603611"></script>
-    <script src="../../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/contributors.js"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=45188005"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../../_static/header-nav.js?v=e117ad08"></script>
     
 <script>
   const github_url = "https://github.com/artivis/manif";
+  const feedback_link = "";
 </script>
 </body>
 </html>

@@ -103,6 +103,7 @@ html {
 /* heading specific definitions */
 h1, h3, h5 { font-weight: 550; }
 h2 { font-weight: 180; }
+h3 { margin-top: 1.5rem; }
 h4 { font-weight: 275; }
 
 /* bold */
@@ -155,6 +156,11 @@ table.align-center {
     border-right: 1px solid #d9d9d9;
     border-bottom: 1px solid #d9d9d9;
 }
+
+.admonition > .admonition-title {
+    background-color: var(--color-background-primary) !important;
+}
+
 
 /** Color for the "copy link" symbol next to headings **/
 
@@ -367,6 +373,20 @@ details summary {
     text-decoration: underline;
 }
 
+/* Partition stacked TOCs */
+.sidebar-tree > ul + ul {
+    margin-top: 1em;
+    padding-top: 1em;
+    border-top: 1px solid var(--color-background-border);
+}
+
+/* Partition captioned TOCs */
+.sidebar-tree > p.caption {
+    margin-top: 2em !important;
+    padding-top: 2em !important;
+    border-top: 1px solid var(--color-background-border);
+}
+
 /* Make inline code the same size as code blocks */
 p code.literal {
     border: 0;
@@ -386,6 +406,16 @@ p code.literal {
 
 .highlight .o {
     color: #BB5400;
+}
+
+/* Fix diff highlighting in light mode */
+.highlight {
+    .gd {
+        color: #FF3A3A;
+    }
+    .gi {
+        color: #589819;
+    }
 }
 
 /* Only relevant for specific PDF generation issues */
