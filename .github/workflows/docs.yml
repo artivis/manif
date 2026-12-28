@@ -50,12 +50,17 @@ jobs:
           make html || ( echo "Whole bunch of things to fix." )
           if ! [ -d _build ]; then exit 1; fi
 
+      - name: Prevent Jekyll from building the gh-pages
+        working-directory: docs
+        run: touch _build/.nojekyll
+
       - name: Upload artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: doc
           path: |
             docs/_build
+            docs/_build/.nojekyll
             !docs/_build/doxyxml
 
   test:
