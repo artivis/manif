@@ -13,12 +13,17 @@ How to write template functions for any **manif** group/tangent.
 
 How to use **manif** with the Ceres solver.
 ```
+```{grid-item-card} [Use with Eigen 5](eigen5)
+
+How to build **manif** with Eigen 5.
+```
 ````
 
 ```{toctree}
 :hidden:
 
 ceres
+eigen5
 tmpl-code
 workshop
 documentation
