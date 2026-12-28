@@ -1,0 +1,222 @@
+#!/usr/bin/env bash
+#
+# Generate a CHANGELOG.rst from the git history.
+#
+# Each release tag yields a section listing the merge commits (or, with
+# --all-commits, every commit) between it and the previous tag, with GitHub
+# issue/PR numbers turned into RST links, and a "Contributors" line naming the
+# authors of all commits in that range.
+set -euo pipefail
+
+PKG_NAME=""
+REPO_URL=""
+START_TAG=""
+ALL_COMMITS=0
+OUT_FILE=""
+NEXT_VERSION=""
+APPEND=0
+
+usage() {
+	cat <<'EOF'
+Usage: generate-changelog [options]
+
+Options:
+  --name NAME      Package name (default: last path segment of the repo URL)
+  --url URL        Repository URL (default: from the origin remote)
+  --start TAG      Oldest tag to generate (default: the oldest version tag)
+  --all-commits    List every commit (default: merge commits only)
+  --out FILE       Write output to FILE instead of stdout
+  --next VERSION   Version of the newest section. If it is not tagged yet, the
+                   section covers the commits from the latest tag to HEAD
+  --append         Append new version section to existing CHANGELOG.rst
+  -h, --help       Show this help
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+	case "$1" in
+		--name) PKG_NAME="$2"; shift 2 ;;
+		--url) REPO_URL="$2"; shift 2 ;;
+		--start) START_TAG="$2"; shift 2 ;;
+		--all-commits) ALL_COMMITS=1; shift ;;
+		--out) OUT_FILE="$2"; shift 2 ;;
+		--next) NEXT_VERSION="$2"; shift 2 ;;
+		--append) APPEND=1; shift ;;
+		-h|--help) usage; exit 0 ;;
+		*) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
+	esac
+done
+
+if [[ -z "$REPO_URL" ]]; then
+	REPO_URL="$(git config --get remote.origin.url 2>/dev/null || true)"
+fi
+if [[ "$REPO_URL" != *://* ]]; then
+	REPO_URL="${REPO_URL#git@}"    # git@github.com:user/repo.git
+	REPO_URL="${REPO_URL/://}"     # github.com:user/repo.git
+fi
+REPO_URL="${REPO_URL%.git}"        # github.com/user/repo
+if [[ -z "$REPO_URL" ]]; then
+	echo "error: could not determine the repository URL (use --url)" >&2
+	exit 1
+fi
+[[ "$REPO_URL" != http* ]] && REPO_URL="https://$REPO_URL"
+
+PKG_NAME="${PKG_NAME:-${REPO_URL##*/}}"
+
+# Append mode: detect existing CHANGELOG.rst and determine the last version
+EXISTS=0
+LAST_TAG=""
+if [[ $APPEND -eq 1 && -n "$OUT_FILE" && -f "$OUT_FILE" ]]; then
+	EXISTS=1
+	# Extract the most recent version tag from the file (first version header)
+	LAST_TAG=$(grep -m1 '^[0-9]\+\.[0-9]\+\.[0-9]\+ (' "$OUT_FILE" 2>/dev/null | head -1 | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+' || echo "")
+	if [[ -z "$LAST_TAG" ]]; then
+		echo "error: could not determine last version from $OUT_FILE" >&2
+		exit 1
+	fi
+fi
+
+# Collect version tags, newest first.
+mapfile -t TAGS < <(
+	git tag --list --sort=v:refname |
+		grep -E '^[vV]?[0-9]+\.[0-9]+\.[0-9]+$' |
+		tac
+)
+
+if [[ ${#TAGS[@]} -eq 0 ]]; then
+	echo "error: no version tags found" >&2
+	exit 1
+fi
+
+# When writing a whole changelog, --next names the newest section: either an
+# existing tag (newer ones are dropped) or a version that is not tagged yet.
+if [[ -n "$NEXT_VERSION" && $EXISTS -eq 0 ]]; then
+	idx=""
+	for i in "${!TAGS[@]}"; do
+		if [[ "${TAGS[$i]}" == "$NEXT_VERSION" ]]; then idx="$i"; break; fi
+	done
+	if [[ -n "$idx" ]]; then
+		TAGS=("${TAGS[@]:idx}")
+	else
+		TAGS=("$NEXT_VERSION" "${TAGS[@]}")
+	fi
+fi
+
+if [[ -n "$START_TAG" ]] && ! printf '%s\n' "${TAGS[@]}" | grep -qxF -- "$START_TAG"; then
+	echo "error: --start tag '$START_TAG' not found" >&2
+	exit 1
+fi
+
+# Replace every "#NNN" with an RST link: `#NNN <URL/issues/NNN>`_.
+linkify() {
+	local line="$1" head n rest out=""
+	while [[ "$line" =~ ^(.*)#([0-9]+)(.*)$ ]]; do
+		head="${BASH_REMATCH[1]}"
+		n="${BASH_REMATCH[2]}"
+		rest="${BASH_REMATCH[3]}"
+		out+="${head}\`#${n} <${REPO_URL}/issues/${n}>\`_"
+		line="$rest"
+	done
+	printf '%s' "$out$line"
+}
+
+generate_section() {
+	local tag="$1" prev="$2"
+	local rev="$tag"
+	git rev-parse -q --verify "refs/tags/$tag" >/dev/null || rev=HEAD
+	# The oldest release has no previous tag: take its whole history.
+	local range="${prev:+$prev..}$rev"
+
+	local date title dash
+	date="$(git log -1 --format=%ad --date=short "$rev")"
+	title="$tag ($date)"
+	dash="$(printf '%*s' "${#title}" '' | tr ' ' '-')"
+
+	printf '%s\n%s\n' "$title" "$dash"
+
+	local authors=()
+	while IFS= read -r -d $'\x1e' entry; do
+		[[ -z "$entry" ]] && continue
+
+		rest="$entry"
+		hash="${rest%%$'\x1f'*}"; rest="${rest#*$'\x1f'}"
+		parents="${rest%%$'\x1f'*}"; rest="${rest#*$'\x1f'}"
+		author="${rest%%$'\x1f'*}"; rest="${rest#*$'\x1f'}"
+		subject="${rest%%$'\x1f'*}"; rest="${rest#*$'\x1f'}"
+		body="$rest"
+
+		# Skip the release commit itself.
+		if [[ "$subject" == "$tag" || "$subject" == "v$tag" ]]; then
+			continue
+		fi
+
+		authors+=("$author")
+
+		# A merge commit has several space-separated parents.
+		if [[ $ALL_COMMITS -eq 0 && "$parents" != *" "* ]]; then
+			continue
+		fi
+
+		printf '* %s\n' "$(linkify "$subject")"
+		if [[ -n "$body" ]]; then
+			while IFS= read -r bline; do
+				[[ -z "$bline" ]] && continue
+				printf '  %s\n' "$(linkify "$bline")"
+			done <<< "$body"
+		fi
+	done < <(git log --format='%H%x1f%p%x1f%an%x1f%s%x1f%b%x1e' "$range")
+
+	if [[ ${#authors[@]} -gt 0 ]]; then
+		contributors="$(printf '%s\n' "${authors[@]}" | LC_ALL=C sort -u | awk 'NR==1{printf "%s", $0; next} {printf ", %s", $0}')"
+		printf '* Contributors: %s\n' "$contributors"
+	fi
+	printf '\n'
+}
+
+# Main logic
+if [[ $APPEND -eq 1 && $EXISTS -eq 1 ]]; then
+	# Append mode: generate only the new version section and prepend to existing file
+	if [[ -z "$NEXT_VERSION" ]]; then
+		# Auto-detect next version from tags after LAST_TAG
+		idx=""
+		for i in "${!TAGS[@]}"; do
+			if [[ "${TAGS[$i]}" == "$LAST_TAG" ]]; then idx="$i"; break; fi
+		done
+		if [[ -z "$idx" || $idx -eq 0 ]]; then
+			echo "error: could not determine next version after $LAST_TAG" >&2
+			exit 1
+		fi
+		NEXT_VERSION="${TAGS[$((idx - 1))]}"
+	fi
+
+	# Generate the new section to a temp file
+	generate_section "$NEXT_VERSION" "$LAST_TAG" >"${OUT_FILE}.new"
+
+	# Prepend new section to existing content (preserve header, skip it from body)
+	{
+		head -4 "$OUT_FILE"      # header: underline, title, underline, blank
+		cat "${OUT_FILE}.new"    # new version section
+		echo
+		sed '1,4d' "$OUT_FILE"   # existing body (skip header)
+	} >"${OUT_FILE}.tmp" && mv "${OUT_FILE}.tmp" "$OUT_FILE"
+	rm -f "${OUT_FILE}.new"
+
+else
+	# Full generation mode (original behavior)
+	{
+		header="Changelog for package $PKG_NAME"
+		underline="$(printf '%*s' "${#header}" '' | tr ' ' '^')"
+		printf '%s\n%s\n%s\n\n' "$underline" "$header" "$underline"
+
+		for i in "${!TAGS[@]}"; do
+			tag="${TAGS[$i]}"
+			prev="${TAGS[$((i + 1))]:-}"
+			generate_section "$tag" "$prev"
+			if [[ "$tag" == "$START_TAG" ]]; then break; fi
+		done
+	} >"${OUT_FILE:-/dev/stdout}"
+fi
+
+if [[ -n "$OUT_FILE" ]]; then
+	echo "wrote $OUT_FILE" >&2
+fi

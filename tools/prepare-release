@@ -1,0 +1,120 @@
+#!/bin/sh
+#
+# Prepare a release: bump the version, update the changelog, commit and tag.
+# Nothing is pushed, the commands to do so are printed instead.
+set -eu
+
+usage() {
+	cat <<'EOF'
+Usage: prepare-release (-s | -m | -l)
+
+Bump the latest version tag X.Y.Z, set the new version in CMakeLists.txt and
+package.xml (if they exist), add its section to CHANGELOG.rst, commit the
+changes with the version as message, tag the commit and print the commands
+to push.
+
+Options (mutually exclusive, one is required):
+  -s, --bump-minor    X.Y.Z -> X.Y.(Z+1)
+  -m, --bump-major    X.Y.Z -> X.(Y+1).0
+  -l, --bump-version  X.Y.Z -> (X+1).0.0
+  -h, --help          Show this help
+EOF
+}
+
+die() {
+	echo "error: $*" >&2
+	exit 1
+}
+
+BUMP=""
+while [ $# -gt 0 ]; do
+	case "$1" in
+		-s|--bump-minor) part=minor ;;
+		-m|--bump-major) part=major ;;
+		-l|--bump-version) part=version ;;
+		-h|--help) usage; exit 0 ;;
+		*) usage >&2; die "unknown argument: $1" ;;
+	esac
+	[ -z "$BUMP" ] || die "the bump options are mutually exclusive"
+	BUMP="$part"
+	shift
+done
+if [ -z "$BUMP" ]; then
+	usage >&2
+	exit 1
+fi
+
+TOOLS_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$(git rev-parse --show-toplevel)"
+
+BRANCH="$(git symbolic-ref --quiet --short HEAD)" || die "HEAD is detached"
+[ -z "$(git status --porcelain --untracked-files=no)" ] ||
+	die "the working tree has uncommitted changes"
+# Without this, running the script twice would release twice.
+if git tag --points-at HEAD | grep -Eq '^[vV]?[0-9]+\.[0-9]+\.[0-9]+$'; then
+	die "HEAD is already tagged as a release"
+fi
+
+# The tags are the reference, the version files may lag behind.
+LATEST="$(git tag --list | grep -E '^[vV]?[0-9]+\.[0-9]+\.[0-9]+$' |
+	sed 's/^[vV]//' | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)"
+[ -n "$LATEST" ] || die "no version tags found"
+
+IFS=. read -r X Y Z <<EOF
+$LATEST
+EOF
+case "$BUMP" in
+	minor) VERSION="$X.$Y.$((Z + 1))" ;;
+	major) VERSION="$X.$((Y + 1)).0" ;;
+	version) VERSION="$((X + 1)).0.0" ;;
+esac
+echo "bumping $LATEST to $VERSION"
+
+if [ -f CHANGELOG.rst ] && grep -q "^$(printf '%s' "$VERSION" | sed 's/\./\\./g') (" CHANGELOG.rst; then
+	die "CHANGELOG.rst already has a $VERSION section"
+fi
+
+# set_version FILE SED_EXPRESSION EXPECTED_TEXT
+set_version() {
+	sed -E "$2" "$1" >"$1.tmp"
+	cat "$1.tmp" >"$1" # keeps the file permissions
+	rm "$1.tmp"
+	grep -qF "$3" "$1" || die "could not set the version in $1"
+}
+
+FILES="CHANGELOG.rst"
+if [ -f CMakeLists.txt ]; then
+	set_version CMakeLists.txt \
+		"s/^([[:space:]]*project\(.*[[:space:]]VERSION[[:space:]]+)[0-9]+(\.[0-9]+)*/\1$VERSION/" \
+		"VERSION $VERSION"
+	FILES="$FILES CMakeLists.txt"
+fi
+if [ -f package.xml ]; then
+	set_version package.xml \
+		"s|<version>[^<]*</version>|<version>$VERSION</version>|" \
+		"<version>$VERSION</version>"
+	FILES="$FILES package.xml"
+fi
+
+"$TOOLS_DIR/generate-changelog" --next "$VERSION" --append --out CHANGELOG.rst
+
+# shellcheck disable=SC2086 # FILES is a list of names without spaces
+git add -- $FILES
+git commit -m "$VERSION"
+git tag -a "$VERSION" -m "$VERSION"
+
+cat <<EOF
+
+Release $VERSION is committed and tagged. Review it with:
+
+  git show HEAD
+
+To fix something, amend the commit and move the tag to it:
+
+  git commit -a --amend --no-edit
+  git tag -f -a $VERSION -m "$VERSION"
+
+Then push to GitHub:
+
+  git push --atomic origin $BRANCH $VERSION
+EOF
