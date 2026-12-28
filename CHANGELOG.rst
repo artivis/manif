@@ -2,6 +2,20 @@
 Changelog for package manif
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+0.0.6 (2026-12-28)
+------------------
+* Merge pull request `#337 <https://github.com/artivis/manif/issues/337>`_ from artivis/336-documentation-on-tangent-spaces-wrong
+  Remove relation to velocity in doc page
+* Merge pull request `#320 <https://github.com/artivis/manif/issues/320>`_ from artivis/fix/assert
+  Explicitly include cassert
+* Merge pull request `#318 <https://github.com/artivis/manif/issues/318>`_ from MarshallVielmetti/devel
+  Added NEQ to lie_group_base (Issue `#316 <https://github.com/artivis/manif/issues/316>`_)
+* Merge branch 'devel' into marshal/devel
+* Merge pull request `#305 <https://github.com/artivis/manif/issues/305>`_ from traversaro/patch-7
+  Fix link to GTest if GTest is found via find_package
+* Contributors: Jeremie Deray, Joan Solà, Marshall Vielmetti, Silvio Traversaro, artivis
+
+
 0.0.5 (2024-08-11)
 ------------------
 * Merge pull request `#304 <https://github.com/artivis/manif/issues/304>`_ from artivis/devel
