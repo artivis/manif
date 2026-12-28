@@ -304,7 +304,7 @@ jobs:
         run: make test
 
   pybind11-pip:
-    needs: [build-ubuntu, build-mac]
+    needs: [build-ubuntu]
     strategy:
       fail-fast: false
       matrix:
@@ -337,7 +337,7 @@ jobs:
         run: python -m pytest
 
   pybind11-cmake:
-    needs: [build-ubuntu, build-mac]
+    needs: [build-ubuntu]
     strategy:
       matrix:
         platform: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04]
