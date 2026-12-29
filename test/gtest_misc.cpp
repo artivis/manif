@@ -93,4 +93,18 @@ TEST(TEST_MISC, TEST_DECASTELJAU_CLOSED)
   EXPECT_MANIF_NEAR(points[0], curve[11]);
 }
 
+TEST(TEST_MISC, TEST_DECASTELJAU_CLOSED_END)
+{
+  // Whatever the number of left-over points, a closed curve ends where it starts
+  for (unsigned int n=3; n<=8; ++n)
+  {
+    std::vector<R2d> points;
+    for (unsigned int i=0; i<n; ++i)
+      points.emplace_back(Eigen::Vector2d(std::cos(2*MANIF_PI*i/n), std::sin(2*MANIF_PI*i/n)));
+
+    for (unsigned int degree=2; degree<=std::min(n, 5u); ++degree)
+      EXPECT_MANIF_NEAR(points[0], decasteljau(points, degree, 2, true).back());
+  }
+}
+
 MANIF_RUN_ALL_TEST;
