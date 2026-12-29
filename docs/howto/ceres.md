@@ -195,7 +195,7 @@ std::cout << "Average state:\nx:" << average_state.x()
 
 [//]: # (URLs)
 
-[ceres]: http://ceres-solver.org/
-[ceres-costfunction]: http://ceres-solver.org/nnls_modeling.html#costfunction
-[ceres-localparam]: http://ceres-solver.org/nnls_modeling.html#localparameterization
-[ceres-jet]: http://ceres-solver.org/automatic_derivatives.html#dual-numbers-jets
+[ceres]: https://ceres-solver.github.io/ceres-solver/
+[ceres-costfunction]: https://ceres-solver.github.io/ceres-solver/nnls_modeling.html#costfunction
+[ceres-localparam]: https://ceres-solver.github.io/ceres-solver/nnls_modeling.html#localparameterization
+[ceres-jet]: https://ceres-solver.github.io/ceres-solver/automatic_derivatives.html#dual-numbers-jets

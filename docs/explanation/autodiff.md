@@ -121,6 +121,6 @@ However, **manif** is compliant with the auto-differentiation libraries
 
 [jsola18]: http://arxiv.org/abs/1812.01537
 
-[ceres]: http://ceres-solver.org/
+[ceres]: https://ceres-solver.github.io/ceres-solver/
 [autodiff]: https://autodiff.github.io/
-[ceres-jet]: http://ceres-solver.org/automatic_derivatives.html#dual-numbers-jets
+[ceres-jet]: https://ceres-solver.github.io/ceres-solver/automatic_derivatives.html#dual-numbers-jets

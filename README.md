@@ -263,8 +263,8 @@ Want to contribute? Great! Check out our [contribution guidelines](CONTRIBUTING.
 [jsola-iri-lecture]: https://www.youtube.com/watch?v=nHOcoIyJj2o
 [IRI-UPC]: https://www.iri.upc.edu/
 
-[ceres]: http://ceres-solver.org/
-[ceres-jet]: http://ceres-solver.org/automatic_derivatives.html#dual-numbers-jets
+[ceres]: https://ceres-solver.github.io/ceres-solver/
+[ceres-jet]: https://ceres-solver.github.io/ceres-solver/automatic_derivatives.html#dual-numbers-jets
 [autodiff]: https://autodiff.github.io/
 
 [manif-repo]: https://github.com/artivis/manif.git
