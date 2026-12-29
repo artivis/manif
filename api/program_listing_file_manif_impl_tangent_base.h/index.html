@@ -347,7 +347,7 @@ artivis/manif</a>
 <span class="w">  </span><span class="n">DataType</span><span class="o">&amp;</span><span class="w"> </span><span class="nf">coeffs</span><span class="p">();</span>
 <span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">DataType</span><span class="o">&amp;</span><span class="w"> </span><span class="nf">coeffs</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
 
-<span class="w">  </span><span class="n">Scalar</span><span class="o">*</span><span class="w"> </span><span class="nf">data</span><span class="p">();</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">data</span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">DataType</span><span class="o">&amp;&gt;</span><span class="p">().</span><span class="n">data</span><span class="p">());</span>
 <span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">Scalar</span><span class="o">*</span><span class="w"> </span><span class="nf">data</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
 
 <span class="w">  </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">_NewScalar</span><span class="o">&gt;</span>
@@ -557,8 +557,8 @@ artivis/manif</a>
 <span class="p">}</span>
 
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">_Derived</span><span class="o">&gt;</span>
-<span class="k">typename</span><span class="w"> </span><span class="nc">TangentBase</span><span class="o">&lt;</span><span class="n">_Derived</span><span class="o">&gt;::</span><span class="n">Scalar</span><span class="o">*</span>
-<span class="n">TangentBase</span><span class="o">&lt;</span><span class="n">_Derived</span><span class="o">&gt;::</span><span class="n">data</span><span class="p">()</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">TangentBase</span><span class="o">&lt;</span><span class="n">_Derived</span><span class="o">&gt;::</span><span class="n">data</span><span class="p">()</span>
+<span class="o">-&gt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">DataType</span><span class="o">&amp;&gt;</span><span class="p">().</span><span class="n">data</span><span class="p">())</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">derived</span><span class="p">().</span><span class="n">coeffs</span><span class="p">().</span><span class="n">data</span><span class="p">();</span>
 <span class="p">}</span>
