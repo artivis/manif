@@ -22,9 +22,22 @@ def test_constructor():
     with pytest.raises(ValueError):
         Sim3(position=np.array([1, 2, 3]), quaternion=np.array([1, 0, 0, 1]), scale=2)
 
+    with pytest.raises(ValueError):
+        Sim3(position=np.array([1, 2, 3]), quaternion=np.array([0, 0, 0, 1]), scale=0)
+
+    with pytest.raises(ValueError):
+        Sim3(0, 0, 0, 0, 0, 0, -1)
+
     state = Sim3(np.array([1, 2, 3]), RxSO3(0, 0, 0, 2))
     assert ([1, 2, 3] == state.translation()).all()
     assert 2 == state.scale()
+
+def test_data_constructor():
+    assert 2 == Sim3(np.array([1, 2, 3, 0, 0, 0, 1, 2])).scale()
+
+    for data in ([1, 2, 3, 1, 0, 0, 1, 2], [1, 2, 3, 0, 0, 0, 1, -1]):
+        with pytest.raises(ValueError):
+            Sim3(np.array(data))
 
 def test_accessors():
     state = Sim3.Identity()

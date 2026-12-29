@@ -5,11 +5,24 @@
 
 #include "manif/DHu.h"
 
+#include "bindings_checks.h"
 #include "bindings_optional.h"
 #include "bindings_lie_group_base.h"
 #include "bindings_tangent_base.h"
 
 namespace py = pybind11;
+
+static void check_dual_quaternion(const Eigen::Vector4d& real, const Eigen::Vector4d& dual)
+{
+  using Scalar = manif::DHud::Scalar;
+  if (!(std::abs(real.norm() - Scalar(1)) < manif::Constants<Scalar>::eps)) {
+    throw pybind11::value_error("The real part is not normalized!");
+  }
+  if (!(std::abs(real.dot(dual)) <
+        manif::Constants<Scalar>::eps * std::max(Scalar(1), dual.norm()))) {
+    throw pybind11::value_error("The dual part is not orthogonal to the real part!");
+  }
+}
 
 void wrap_DHu(py::module &m)
 {
@@ -27,26 +40,23 @@ void wrap_DHu(py::module &m)
 
   // group
 
-  wrap_lie_group_base<DHud, manif::LieGroupBase<DHud>>(DHu);
+  wrap_lie_group_base<DHud, manif::LieGroupBase<DHud>>(
+      DHu,
+      [](const DHud::DataType& data) {
+        check_dual_quaternion(data.head<4>(), data.tail<4>());
+      });
 
   DHu.def(py::init<const Scalar, const Scalar, const Scalar,
                    const Scalar, const Scalar, const Scalar>(),
           py::arg("x"), py::arg("y"), py::arg("z"),
           py::arg("roll"), py::arg("pitch"), py::arg("yaw"));
   DHu.def(py::init([](const Translation& pos, const Quaternion& quat) {
-                       if (abs(quat.norm() - Scalar(1)) >= manif::Constants<Scalar>::eps) {
-                           throw pybind11::value_error("The quaternion is not normalized!");
-                       }
+                       check_quaternion(quat);
                        return DHud(pos, Eigen::Quaternion<Scalar>(quat));
                    }),
           py::arg("position"), py::arg("quaternion"));
   DHu.def(py::init([](const Quaternion& real, const Quaternion& dual) {
-                       if (abs(real.norm() - Scalar(1)) >= manif::Constants<Scalar>::eps) {
-                           throw pybind11::value_error("The real part is not normalized!");
-                       }
-                       if (abs(real.dot(dual)) >= manif::Constants<Scalar>::eps * std::max(Scalar(1), dual.norm())) {
-                           throw pybind11::value_error("The dual part is not orthogonal to the real part!");
-                       }
+                       check_dual_quaternion(real, dual);
                        return DHud(Eigen::Quaternion<Scalar>(real), Eigen::Quaternion<Scalar>(dual));
                    }),
           py::arg("real"), py::arg("dual"));
@@ -75,9 +85,7 @@ void wrap_DHu(py::module &m)
   DHu.def(
       "quat",
       [](DHud& dhu, const Quaternion& quaternion) {
-          if (abs(quaternion.norm() - Scalar(1)) >= manif::Constants<Scalar>::eps) {
-              throw pybind11::value_error("The quaternion is not normalized!");
-          }
+          check_quaternion(quaternion);
           dhu.quat(quaternion);
       },
       py::arg("quaternion"));

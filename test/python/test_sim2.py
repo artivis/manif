@@ -31,11 +31,33 @@ def test_constructor():
     assert 0.17 == pytest.approx(state.angle())
     assert 2 == state.scale()
 
+    with pytest.raises(ValueError):
+        Sim2(4, 2, 0.17, 0)
+
+    with pytest.raises(ValueError):
+        Sim2(4, 2, 1, 1, 1)
+
+    with pytest.raises(ValueError):
+        Sim2(4, 2, 1, 0, -1)
+
+    with pytest.raises(ValueError):
+        Sim2(np.array([2, 4]), 1+1j, 1)
+
+    with pytest.raises(ValueError):
+        Sim2(np.array([2, 4]), 1+0j, -1)
+
     delta = Sim2Tangent(4, 2, 0.17, 0.5)
     assert 4 == delta.x()
     assert 2 == delta.y()
     assert 0.17 == delta.angle()
     assert 0.5 == delta.sigma()
+
+def test_data_constructor():
+    assert 2 == Sim2(np.array([4, 2, 1, 0, 2])).scale()
+
+    for data in ([4, 2, 1, 1, 2], [4, 2, 1, 0, -1]):
+        with pytest.raises(ValueError):
+            Sim2(np.array(data))
 
 def test_accessors():
     state = Sim2.Identity()

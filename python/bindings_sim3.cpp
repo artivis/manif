@@ -6,6 +6,7 @@
 #include "manif/RxSO3.h"
 #include "manif/Sim3.h"
 
+#include "bindings_checks.h"
 #include "bindings_optional.h"
 #include "bindings_lie_group_base.h"
 #include "bindings_tangent_base.h"
@@ -28,17 +29,25 @@ void wrap_Sim3(py::module &m)
 
   // group
 
-  wrap_lie_group_base<Sim3d, manif::LieGroupBase<Sim3d>>(Sim3);
+  wrap_lie_group_base<Sim3d, manif::LieGroupBase<Sim3d>>(
+      Sim3,
+      [](const Sim3d::DataType& data) {
+        check_quaternion(data.segment<4>(3));
+        check_scale(data(7));
+      });
 
-  Sim3.def(py::init<const Scalar, const Scalar, const Scalar,
-                    const Scalar, const Scalar, const Scalar, const Scalar>(),
+  Sim3.def(py::init([](const Scalar x, const Scalar y, const Scalar z,
+                       const Scalar roll, const Scalar pitch, const Scalar yaw,
+                       const Scalar scale) {
+                       check_scale(scale);
+                       return Sim3d(x, y, z, roll, pitch, yaw, scale);
+                   }),
            py::arg("x"), py::arg("y"), py::arg("z"),
            py::arg("roll"), py::arg("pitch"), py::arg("yaw"),
            py::arg("scale"));
   Sim3.def(py::init([](const Translation& pos, const Quaternion& quat, const Scalar scale) {
-                       if (abs(quat.norm() - Scalar(1)) >= manif::Constants<Scalar>::eps) {
-                           throw pybind11::value_error("The quaternion is not normalized!");
-                       }
+                       check_quaternion(quat);
+                       check_scale(scale);
                        return Sim3d(pos, Eigen::Quaternion<Scalar>(quat), scale);
                    }),
            py::arg("position"), py::arg("quaternion"), py::arg("scale"));
@@ -61,7 +70,10 @@ void wrap_Sim3(py::module &m)
       static_cast<Sim3d::Scale (Sim3d::*)(void) const>(&Sim3d::scale));
   Sim3.def(
       "scale",
-      static_cast<void (Sim3d::*)(const Sim3d::Scale)>(&Sim3d::scale),
+      [](Sim3d& sim3, const Scalar scale) {
+          check_scale(scale);
+          sim3.scale(scale);
+      },
       py::arg("scale"));
 
   Sim3.def(
@@ -70,9 +82,7 @@ void wrap_Sim3(py::module &m)
   Sim3.def(
       "quat",
       [](Sim3d& sim3, const Quaternion& quaternion) {
-          if (abs(quaternion.norm() - Scalar(1)) >= manif::Constants<Scalar>::eps) {
-              throw pybind11::value_error("The quaternion is not normalized!");
-          }
+          check_quaternion(quaternion);
           sim3.quat(quaternion);
       },
       py::arg("quaternion"));

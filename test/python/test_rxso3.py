@@ -23,6 +23,25 @@ def test_constructor():
     with pytest.raises(ValueError):
         RxSO3(quaternion=np.array([1, 0, 0, 1]), scale=1)
 
+    with pytest.raises(ValueError):
+        RxSO3(quaternion=np.array([0, 0, 0, 1]), scale=-1)
+
+    with pytest.raises(ValueError):
+        RxSO3(1, 0, 0, 1, 1)
+
+    with pytest.raises(ValueError):
+        RxSO3(0, 0, 0, 1, 0)
+
+    with pytest.raises(ValueError):
+        RxSO3(0, 0, 0, -1)
+
+def test_data_constructor():
+    assert 2 == RxSO3(np.array([0, 0, 0, 1, 2])).scale()
+
+    for data in ([1, 0, 0, 1, 2], [0, 0, 0, 1, -1]):
+        with pytest.raises(ValueError):
+            RxSO3(np.array(data))
+
 def test_accessors():
     state = RxSO3.Identity()
 

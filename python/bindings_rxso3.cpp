@@ -5,6 +5,7 @@
 
 #include "manif/RxSO3.h"
 
+#include "bindings_checks.h"
 #include "bindings_optional.h"
 #include "bindings_lie_group_base.h"
 #include "bindings_tangent_base.h"
@@ -26,16 +27,29 @@ void wrap_RxSO3(py::module &m)
 
   // group
 
-  wrap_lie_group_base<RxSO3d, manif::LieGroupBase<RxSO3d>>(RxSO3);
+  wrap_lie_group_base<RxSO3d, manif::LieGroupBase<RxSO3d>>(
+      RxSO3,
+      [](const RxSO3d::DataType& data) {
+        check_quaternion(data.head<4>());
+        check_scale(data(4));
+      });
 
-  RxSO3.def(py::init<const Scalar, const Scalar, const Scalar, const Scalar>(),
+  RxSO3.def(py::init([](const Scalar roll, const Scalar pitch, const Scalar yaw,
+                        const Scalar scale) {
+                       check_scale(scale);
+                       return RxSO3d(roll, pitch, yaw, scale);
+                   }),
             py::arg("roll"), py::arg("pitch"), py::arg("yaw"), py::arg("scale"));
-  RxSO3.def(py::init<const Scalar, const Scalar, const Scalar, const Scalar, const Scalar>(),
+  RxSO3.def(py::init([](const Scalar x, const Scalar y, const Scalar z, const Scalar w,
+                        const Scalar scale) {
+                       check_quaternion(Quaternion(x, y, z, w));
+                       check_scale(scale);
+                       return RxSO3d(x, y, z, w, scale);
+                   }),
             py::arg("x"), py::arg("y"), py::arg("z"), py::arg("w"), py::arg("scale"));
   RxSO3.def(py::init([](const Quaternion& quat, const Scalar scale) {
-                       if (abs(quat.norm() - Scalar(1)) >= manif::Constants<Scalar>::eps) {
-                           throw pybind11::value_error("The quaternion is not normalized!");
-                       }
+                       check_quaternion(quat);
+                       check_scale(scale);
                        return RxSO3d(Eigen::Quaternion<Scalar>(quat), scale);
                    }),
             py::arg("quaternion"), py::arg("scale"));
@@ -53,9 +67,7 @@ void wrap_RxSO3(py::module &m)
   RxSO3.def(
       "quat",
       [](RxSO3d& rxso3, const Quaternion& quaternion) {
-          if (abs(quaternion.norm() - Scalar(1)) >= manif::Constants<Scalar>::eps) {
-              throw pybind11::value_error("The quaternion is not normalized!");
-          }
+          check_quaternion(quaternion);
           rxso3.quat(quaternion);
       },
       py::arg("quaternion"));

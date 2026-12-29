@@ -7,6 +7,7 @@
 #include "manif/RxSO2.h"
 #include "manif/Sim2.h"
 
+#include "bindings_checks.h"
 #include "bindings_optional.h"
 #include "bindings_lie_group_base.h"
 #include "bindings_tangent_base.h"
@@ -28,13 +29,31 @@ void wrap_Sim2(py::module &m)
 
   // group
 
-  wrap_lie_group_base<Sim2d, manif::LieGroupBase<Sim2d>>(Sim2);
+  wrap_lie_group_base<Sim2d, manif::LieGroupBase<Sim2d>>(
+      Sim2,
+      [](const Sim2d::DataType& data) {
+        check_complex(data(2), data(3));
+        check_scale(data(4));
+      });
 
-  Sim2.def(py::init<const Scalar, const Scalar, const Scalar, const Scalar>(),
+  Sim2.def(py::init([](const Scalar x, const Scalar y, const Scalar theta, const Scalar scale) {
+                       check_scale(scale);
+                       return Sim2d(x, y, theta, scale);
+                   }),
            py::arg("x"), py::arg("y"), py::arg("theta"), py::arg("scale"));
-  Sim2.def(py::init<const Scalar, const Scalar, const Scalar, const Scalar, const Scalar>(),
+  Sim2.def(py::init([](const Scalar x, const Scalar y,
+                       const Scalar real, const Scalar imag, const Scalar scale) {
+                       check_complex(real, imag);
+                       check_scale(scale);
+                       return Sim2d(x, y, real, imag, scale);
+                   }),
            py::arg("x"), py::arg("y"), py::arg("real"), py::arg("imag"), py::arg("scale"));
-  Sim2.def(py::init<const Translation&, const std::complex<Scalar>&, const Scalar>(),
+  Sim2.def(py::init([](const Translation& translation,
+                       const std::complex<Scalar>& complex, const Scalar scale) {
+                       check_complex(complex.real(), complex.imag());
+                       check_scale(scale);
+                       return Sim2d(translation, complex, scale);
+                   }),
            py::arg("translation"), py::arg("complex"), py::arg("scale"));
   Sim2.def(py::init<const Translation&, const manif::RxSO2d&>(),
            py::arg("translation"), py::arg("rxso2"));
@@ -55,7 +74,10 @@ void wrap_Sim2(py::module &m)
       static_cast<Sim2d::Scale (Sim2d::*)(void) const>(&Sim2d::scale));
   Sim2.def(
       "scale",
-      static_cast<void (Sim2d::*)(const Sim2d::Scale)>(&Sim2d::scale),
+      [](Sim2d& sim2, const Scalar scale) {
+          check_scale(scale);
+          sim2.scale(scale);
+      },
       py::arg("scale"));
 
   Sim2.def("real", &Sim2d::real);

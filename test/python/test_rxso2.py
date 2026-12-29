@@ -22,6 +22,19 @@ def test_constructor():
     with pytest.raises(ValueError):
         RxSO2(1, 1, 1)
 
+    with pytest.raises(ValueError):
+        RxSO2(1, 0, 0)
+
+    with pytest.raises(ValueError):
+        RxSO2(0.17, -1)
+
+def test_data_constructor():
+    assert 2 == RxSO2(np.array([1, 0, 2])).scale()
+
+    for data in ([1, 1, 2], [1, 0, -1], [np.nan, 0, 1]):
+        with pytest.raises(ValueError):
+            RxSO2(np.array(data))
+
 def test_accessors():
     state = RxSO2.Identity()
 

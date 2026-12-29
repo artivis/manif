@@ -2,7 +2,10 @@
 #define _MANIF_PYTHON_BINDINGS_LIE_GROUP_BASE_H_
 
 template <typename _LieGroup, typename... _Args>
-void wrap_lie_group_base(pybind11::class_<_LieGroup, _Args...>& py_class) {
+void wrap_lie_group_base(
+  pybind11::class_<_LieGroup, _Args...>& py_class,
+  void (*check_data)(const typename _LieGroup::DataType&) = nullptr
+) {
 
   using Scalar = typename _LieGroup::Scalar;
   using Tangent = typename _LieGroup::Tangent;
@@ -20,7 +23,12 @@ void wrap_lie_group_base(pybind11::class_<_LieGroup, _Args...>& py_class) {
   );
 
   py_class.def(
-    pybind11::init<const DataType&>(),
+    pybind11::init([check_data](const DataType& data) {
+      if (check_data) {
+        check_data(data);
+      }
+      return _LieGroup(data);
+    }),
     "Constructor given data vector."
   );
 

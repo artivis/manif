@@ -36,6 +36,15 @@ def test_constructor():
         DHu(real=np.array([0, 0, 0, 1]), dual=np.array([0, 0, 0, 1]))
 
 
+def test_data_constructor():
+    state = DHu(np.array([0, 0, 0, 1, 0.5, 1, 1.5, 0]))
+    assert np.allclose([1, 2, 3], state.translation())
+
+    for data in ([1, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 1]):
+        with pytest.raises(ValueError):
+            DHu(np.array(data))
+
+
 def test_accessors():
     state = DHu.Identity()
 

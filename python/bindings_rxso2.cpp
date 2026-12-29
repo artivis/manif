@@ -5,6 +5,7 @@
 
 #include "manif/RxSO2.h"
 
+#include "bindings_checks.h"
 #include "bindings_optional.h"
 #include "bindings_lie_group_base.h"
 #include "bindings_tangent_base.h"
@@ -25,11 +26,23 @@ void wrap_RxSO2(py::module &m)
 
   // group
 
-  wrap_lie_group_base<RxSO2d, manif::LieGroupBase<RxSO2d>>(RxSO2);
+  wrap_lie_group_base<RxSO2d, manif::LieGroupBase<RxSO2d>>(
+      RxSO2,
+      [](const RxSO2d::DataType& data) {
+        check_complex(data(0), data(1));
+        check_scale(data(2));
+      });
 
-  RxSO2.def(py::init<const Scalar, const Scalar>(),
+  RxSO2.def(py::init([](const Scalar theta, const Scalar scale) {
+                       check_scale(scale);
+                       return RxSO2d(theta, scale);
+                   }),
             py::arg("theta"), py::arg("scale"));
-  RxSO2.def(py::init<const Scalar, const Scalar, const Scalar>(),
+  RxSO2.def(py::init([](const Scalar real, const Scalar imag, const Scalar scale) {
+                       check_complex(real, imag);
+                       check_scale(scale);
+                       return RxSO2d(real, imag, scale);
+                   }),
             py::arg("real"), py::arg("imag"), py::arg("scale"));
 
   RxSO2.def("transform", &RxSO2d::transform);
