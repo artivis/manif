@@ -35,14 +35,17 @@ decasteljau(const std::vector<LieGroup>& trajectory,
 {
   MANIF_CHECK(trajectory.size() > 2,
     "Input trajectory must have more than two points!");
+  MANIF_CHECK(degree > 1,
+    "Degree must be greater than one!");
   MANIF_CHECK(degree <= trajectory.size(),
     "Degree must be less or equal to the number of input points!");
   MANIF_CHECK(k_interp > 0,
     "k_interp must be greater than zero!");
 
-  // Number of connected, non-overlapping segments
+  // Number of connected, non-overlapping segments,
+  // consecutive segments share one point
   const unsigned int n_segments = static_cast<unsigned int>(
-      std::floor(double(trajectory.size()-degree)/double((degree-1)+1))
+      (trajectory.size()-1)/(degree-1)
   );
 
   std::vector<std::vector<const LieGroup*>> segments_control_points;
@@ -57,23 +60,17 @@ decasteljau(const std::vector<LieGroup>& trajectory,
     }
   }
 
-  // Close the curve if there are left-over points
-  if (closed_curve && (n_segments*(degree-1)) <= trajectory.size()-1)
+  // Close the curve with a segment through the left-over points, if any,
+  // that ends at the first point. It can have fewer points than the others.
+  if (closed_curve)
   {
-    const unsigned int last_pts_idx = n_segments*(degree-1);
-    const unsigned int left_over = trajectory.size()-1-last_pts_idx;
     segments_control_points.emplace_back(std::vector<const LieGroup*>());
 
-    // Get the left-over points
-    for (unsigned int p=last_pts_idx; p<trajectory.size(); ++p)
+    for (unsigned int p=n_segments*(degree-1); p<trajectory.size(); ++p)
     {
       segments_control_points.back().push_back( &trajectory[p] );
     }
-    // Add a extra points from the beginning of the trajectory
-    for (unsigned int p=0; p<degree-left_over-1; ++p)
-    {
-      segments_control_points.back().push_back( &trajectory[p] );
-    }
+    segments_control_points.back().push_back( &trajectory.front() );
   }
 
   const unsigned int segment_k_interp = (degree == 2) ?
@@ -95,7 +92,7 @@ decasteljau(const std::vector<LieGroup>& trajectory,
 
       // recursive chunk of the algo,
       // compute tmp control points.
-      for (unsigned int i=0; i<degree-1; ++i)
+      while (Qs.size() > 1)
       {
         for (unsigned int q=0; q<Qs.size()-1; ++q)
         {
