@@ -7,6 +7,10 @@ function(manif_add_gtest target)
   add_executable(${target} ${ARGN})
   target_link_libraries(${target} ${PROJECT_NAME} GTest::gtest)
 
+  # Fill uninitialized Eigen matrices with NaN so that
+  # reads of uninitialized coefficients make tests fail deterministically.
+  target_compile_definitions(${target} PRIVATE EIGEN_INITIALIZE_MATRICES_BY_NAN)
+
   if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
     # GCC is not strict enough by default, so enable most of the warnings.
     target_compile_options(${target} PRIVATE
@@ -42,16 +46,31 @@ add_subdirectory(rn)
 # # SO2 tests
 add_subdirectory(so2)
 
-# # SO3 tests
+# RxSO2 tests
+add_subdirectory(rxso2)
+
+# SO3 tests
 add_subdirectory(so3)
 
-# # SE2 tests
+# RxSO3 tests
+add_subdirectory(rxso3)
+
+# SE2 tests
 add_subdirectory(se2)
 
 # # SE3 tests
 add_subdirectory(se3)
 
-# # SE_2_3 tests
+# Sim2 tests
+add_subdirectory(sim2)
+
+# Sim3 tests
+add_subdirectory(sim3)
+
+# DHu tests
+add_subdirectory(dhu)
+
+# SE_2_3 tests
 add_subdirectory(se_2_3)
 
 # # SGal3 tests

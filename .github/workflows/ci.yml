@@ -55,12 +55,12 @@ jobs:
       - name: Configure
         working-directory: ${{ runner.workspace }}/build
         run: |
-          RELEASE_FLAGS=""
+          RELEASE_FLAGS="-O3 -DNDEBUG"
           # GCC 15 -O3 miscompiles manif's bundle Generator code (bundle tests
           # fail intermittently). -fno-guess-branch-probability keeps -O3 and
           # avoids the bad codegen path. Only apply to gcc + Release.
           if [ "${{ matrix.compiler.cc }}" = "gcc" ] && [ "${{ matrix.build_type }}" = "Release" ]; then
-            RELEASE_FLAGS="-fno-guess-branch-probability"
+            RELEASE_FLAGS="${RELEASE_FLAGS} -fno-guess-branch-probability"
           fi
           cmake $GITHUB_WORKSPACE -DBUILD_EXAMPLES=ON -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DCMAKE_CXX_FLAGS_RELEASE="$RELEASE_FLAGS"
       - name: Build
@@ -165,12 +165,12 @@ jobs:
       - name: Configure CMake
         working-directory: ${{ runner.workspace }}/build
         run: |
-          RELEASE_FLAGS=""
+          RELEASE_FLAGS="-O3 -DNDEBUG"
           # GCC 15 -O3 miscompiles manif's bundle Generator code (bundle tests
           # fail intermittently). -fno-guess-branch-probability keeps -O3 and
           # avoids the bad codegen path. Only apply to gcc + Release.
           if [ "${{ matrix.compiler.cc }}" = "gcc" ] && [ "${{ matrix.build_type }}" = "Release" ]; then
-            RELEASE_FLAGS="-fno-guess-branch-probability"
+            RELEASE_FLAGS="${RELEASE_FLAGS} -fno-guess-branch-probability"
           fi
           cmake $GITHUB_WORKSPACE -DBUILD_EXAMPLES=ON -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DCMAKE_CXX_FLAGS_RELEASE="$RELEASE_FLAGS"
       - name: Build
@@ -304,7 +304,7 @@ jobs:
         run: make test
 
   pybind11-pip:
-    needs: [build-ubuntu, build-mac]
+    needs: [build-ubuntu]
     strategy:
       fail-fast: false
       matrix:
@@ -337,7 +337,7 @@ jobs:
         run: python -m pytest
 
   pybind11-cmake:
-    needs: [build-ubuntu, build-mac]
+    needs: [build-ubuntu]
     strategy:
       matrix:
         platform: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04]
@@ -354,12 +354,12 @@ jobs:
       - name: Configure
         working-directory: ${{ runner.workspace }}/build
         run: |
-          RELEASE_FLAGS=""
+          RELEASE_FLAGS="-O3 -DNDEBUG"
           # GCC 15 -O3 miscompiles manif's bundle Generator code (bundle tests
           # fail intermittently). -fno-guess-branch-probability keeps -O3 and
           # avoids the bad codegen path. Only apply to gcc + Release.
           if [ "${{ matrix.platform }}" = "ubuntu-26.04" ]; then
-            RELEASE_FLAGS="-fno-guess-branch-probability"
+            RELEASE_FLAGS="${RELEASE_FLAGS} -fno-guess-branch-probability"
           fi
           cmake $GITHUB_WORKSPACE -DBUILD_EXAMPLES=OFF -DBUILD_TESTING=ON -DBUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="$RELEASE_FLAGS"
       - name: Build

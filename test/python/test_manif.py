@@ -1,6 +1,8 @@
 import numpy as np
 import pytest
 from manifpy import (
+    DHu,
+    DHuTangent,
     R1,
     R2,
     R3,
@@ -10,11 +12,15 @@ from manifpy import (
     R7,
     R8,
     R9,
+    RxSO2,
+    RxSO3,
     SE2,
     SE3,
     SE_2_3,
     SO2,
     SO3,
+    Sim2,
+    Sim3,
     R1Tangent,
     R2Tangent,
     R3Tangent,
@@ -24,6 +30,8 @@ from manifpy import (
     R7Tangent,
     R8Tangent,
     R9Tangent,
+    RxSO2Tangent,
+    RxSO3Tangent,
     SE2Tangent,
     SE3Tangent,
     SE_2_3Tangent,
@@ -31,6 +39,8 @@ from manifpy import (
     SGal3Tangent,
     SO2Tangent,
     SO3Tangent,
+    Sim2Tangent,
+    Sim3Tangent,
 )
 
 
@@ -52,6 +62,11 @@ from manifpy import (
      (SO2, SO2Tangent),
      (SO3, SO3Tangent),
      (SGal3, SGal3Tangent),
+     (RxSO2, RxSO2Tangent),
+     (RxSO3, RxSO3Tangent),
+     (Sim2, Sim2Tangent),
+     (Sim3, Sim3Tangent),
+     (DHu, DHuTangent),
     ]
 )
 class TestCommon:

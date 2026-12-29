@@ -18,6 +18,9 @@ For reference,
 
 - SO(2) and SE(2): as a complex number with `real = cos(theta)` and `imag = sin(theta)` values.
 - SO(3), SE(3) and SE_2(3): as a unit quaternion, using the underlying `Eigen::Quaternion` type.
+- RxSO(2) and Sim(2): as a unit complex number, like SO(2), and a separate scale.
+- RxSO(3) and Sim(3): as a unit quaternion, like SO(3), and a separate scale.
+- DHu: as a unit dual quaternion, that is two quaternions encoding both the rotation and the translation.
 
 Therefore, the respective Jacobian sizes using [`autodiff::dual`][autodiff] are as follows:
 
@@ -25,9 +28,14 @@ Therefore, the respective Jacobian sizes using [`autodiff::dual`][autodiff] are 
 | :---    | :---: |
 | ℝ(n)    |  n |
 | SO(2)   |  2 |
+| RxSO(2) |  3 |
 | SO(3)   |  4 |
+| RxSO(3) |  5 |
 | SE(2)   |  4 |
+| Sim(2)  |  5 |
 | SE(3)   |  7 |
+| Sim(3)  |  8 |
+| DHu     |  8 |
 | SE_2(3) | 10 |
 | SGal(3) | 11 |
 

@@ -20,9 +20,14 @@ At the moment, it provides the groups:
 
 - ℝ(n): Euclidean space with addition.
 - SO(2): rotations in the plane.
+- RxSO(2): scaling and rotations in the plane.
 - SE(2): rigid motion (rotation and translation) in the plane.
+- Sim(2): similarity (scaling, rotation and translation) in the plane.
 - SO(3): rotations in 3D space.
+- RxSO(3): scaling and rotations in 3D space.
 - SE(3): rigid motion (rotation and translation) in 3D space.
+- Sim(3): similarity (scaling, rotation and translation) in 3D space.
+- DHu: unit dual quaternions, an alternative representation of rigid motion in 3D space.
 - SE_2(3): extended pose (rotation, translation and velocity) in 3D space,
   introduced (to the best of knowledge) in this [paper][barrau15].
   NOTE: The implementation here differs slightly from
@@ -121,13 +126,21 @@ As a reference, this is the way tangent spaces are defined in **manif**
 | ---- | ---- | ---- | ---- |
 | Rn | n | $\bf p$ | $\bf p$ |
 | SO(2) | 1 | $\bf R$ | $\theta$ |
+| RxSO(2) | 2 | $\bf R$, $s$ | $\theta$, $\sigma$ |
 | SO(3) | 3 | $\bf R$ | $\boldsymbol\theta$ |
+| RxSO(3) | 4 | $\bf R$, $s$ | $\boldsymbol\theta$, $\sigma$ |
 | SE(2) | 3 | $\bf p$, $\bf R$ | $\boldsymbol\rho$, $\theta$ |
+| Sim(2) | 4 | $\bf p$, $\bf R$, $s$ | $\boldsymbol\rho$, $\theta$, $\sigma$ |
 | SE(3) | 6 | $\bf p$, $\bf R$ | $\boldsymbol\rho$, $\boldsymbol\theta$ |
+| Sim(3) | 7 | $\bf p$, $\bf R$, $s$ | $\boldsymbol\rho$, $\boldsymbol\theta$, $\sigma$ |
+| DHu | 6 | $\bf p$, $\bf R$ | $\boldsymbol\rho$, $\boldsymbol\theta$ |
 | SE_2(3) | 9 | $\bf p$, $\bf R$, $\bf v$ | $\boldsymbol\rho$, $\boldsymbol\theta$, $\boldsymbol\nu$ |
 | SGal(3) | 10 | $\bf p$, $\bf R$, $\bf v$, $t$ | $\boldsymbol\rho$, $\boldsymbol\nu$, $\boldsymbol\theta$, $s$ |
 
 NOTE: the unfortunate order mismatch between the tangent elements in SE_2(3) and SGal(3).
+
+NOTE: in RxSO(2), RxSO(3), Sim(2) and Sim(3), $s$ is the scale and $\sigma=\log(s)$ its tangent.
+In SGal(3), $s$ is the tangent element associated to time.
 
 As an example, in SE_2(3) the tangent vector ${\boldsymbol\tau}$ is defined by
 

@@ -467,13 +467,17 @@ public:
 
       const manif::INTERP_METHOD method = static_cast<INTERP_METHOD>(i);
 
+      // Loose tolerance in single precision, an exp/log round trip
+      // on groups with large scale or translation loses a few ulps.
+      const Scalar interp_tol = (std::is_same<Scalar, float>::value)? 1e-4 : tol_;
+
       LieGroup interp = interpolate(state, state_other, 0, method);
 
-      EXPECT_MANIF_NEAR(state, interp, tol_); // @todo(artivis) Fix msvc << double(i);
+      EXPECT_MANIF_NEAR(state, interp, interp_tol); // @todo(artivis) Fix msvc << double(i);
 
       interp = interpolate(state, state_other, 1, method);
 
-      EXPECT_MANIF_NEAR(state_other, interp, tol_); // @todo(artivis) Fix msvc << double(i);
+      EXPECT_MANIF_NEAR(state_other, interp, interp_tol); // @todo(artivis) Fix msvc << double(i);
     }
   }
 
@@ -697,10 +701,14 @@ public:
 
   void evalNumericalStability()
   {
+    // The scale of Sim/RxSO groups follows a random walk in log-space,
+    // use smaller steps in single precision so exp(sigma) stays representable.
+    const Scalar step = (std::is_same<Scalar, float>::value)? 0.1 : 1;
+
     unsigned int i = 0;
     EXPECT_NO_THROW(
       for (; i < 10000; ++i) {
-        state += Tangent::Random();
+        state += Tangent::Random() * step;
       }
     ) << "+= failed at iteration " << i ;
   }
@@ -1150,8 +1158,14 @@ public:
     Point point_pert = (state+w).act(point);
     Point point_lin  = pointout + (J_pout_s*w.coeffs());
 
+    // The error is the second order term of the expansion, i.e. it is
+    // absolute and does not shrink with the norm of the result. Use a
+    // relative tolerance with an absolute floor.
     Scalar tol = (std::is_same<Scalar, float>::value)? 5e-4 : 1e-6;
-    EXPECT_EIGEN_NEAR(point_pert, point_lin, tol);
+    EXPECT_LT(
+      (point_pert - point_lin).norm(),
+      tol * std::max(Scalar(1), point_pert.norm())
+    );
 
     // Jac wrt second element
 
