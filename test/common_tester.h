@@ -1287,6 +1287,13 @@ public:
 
     ASSERT_NE(nullptr, data_ptr);
     EXPECT_EQ(delta_data.data(), data_ptr);
+
+    // non-const Maps to const
+    Eigen::Map<const LieGroup> state_cmap(state_data.data());
+    Eigen::Map<const Tangent> delta_cmap(delta_data.data());
+
+    EXPECT_EQ(state_data.data(), state_cmap.data());
+    EXPECT_EQ(delta_data.data(), delta_cmap.data());
   }
 
   void evalAssignOp()
