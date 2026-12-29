@@ -327,6 +327,7 @@ struct AssignmentEvaluatorImpl<RxSO2Base<Derived>>
   static void run_impl(const T& data)
   {
     using Scalar = typename RxSO2Base<Derived>::Scalar;
+    MANIF_UNUSED_VARIABLE(sizeof(Scalar));
     using std::abs;
     MANIF_ASSERT(
       abs(data.template head<2>().norm()-Scalar(1)) < Constants<Scalar>::eps,

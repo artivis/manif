@@ -532,6 +532,7 @@ struct AssignmentEvaluatorImpl<DHuBase<Derived>>
     using std::abs;
     using std::max;
     using Scalar = typename DHuBase<Derived>::Scalar;
+    MANIF_UNUSED_VARIABLE(sizeof(Scalar));
 
     // |p| = 1
     MANIF_ASSERT(

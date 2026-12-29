@@ -401,6 +401,7 @@ struct AssignmentEvaluatorImpl<Sim2Base<Derived>>
   template <typename T>
   static void run_impl(const T& data)   {
     using Scalar = typename Sim2Base<Derived>::Scalar;
+    MANIF_UNUSED_VARIABLE(sizeof(Scalar));
     using std::abs;
     MANIF_ASSERT(
       abs(data.template segment<2>(2).norm()-Scalar(1)) <
